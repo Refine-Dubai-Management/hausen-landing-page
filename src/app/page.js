@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import AtAGlance from "@/components/AtAGlance";
+import Experience from "@/components/Experience";
 import Portfolio from "@/components/Portfolio";
 import Approach from "@/components/Approach";
 import VisionMission from "@/components/VisionMission";
@@ -14,6 +15,7 @@ export default function Home() {
         <Hero />
         <About />
         <AtAGlance />
+        <Experience />
         <Portfolio />
         <Approach />
         <VisionMission />
