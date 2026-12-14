@@ -24,8 +24,8 @@ export default function Hero() {
           src={logo}
           alt="Hausen Developments"
           preload
-          sizes="(min-width: 1024px) 315px, (min-width: 640px) 287px, 230px"
-          className="h-auto w-[230px] sm:w-[287px] lg:w-[315px]"
+          sizes="(min-width: 640px) 374px, 230px"
+          className="h-auto w-[230px] object-contain sm:h-[219px] sm:w-[374px]"
         />
 
         <h1 className="mt-20 flex flex-col items-center lg:mt-[108px]">
