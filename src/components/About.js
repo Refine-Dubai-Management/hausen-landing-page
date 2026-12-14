@@ -23,7 +23,7 @@ export default function About() {
               Homes with a clearer
             </span>
             {" "}
-            <span className="mt-[26px] whitespace-nowrap font-script text-[50px] font-normal leading-[1.2] lg:text-[58px]">
+            <span className="mt-[26px] whitespace-nowrap font-script text-[50px] font-normal leading-[1.2] lg:mt-[20px] lg:text-[60px]">
               Point of View
             </span>
           </h2>

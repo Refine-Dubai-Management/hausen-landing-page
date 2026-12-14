@@ -22,7 +22,7 @@ export default function Destination() {
 
           <h2
             id="destination-heading"
-            className="mt-4 font-script text-[27px] font-normal leading-[1.15] text-forest min-[375px]:text-[32px] sm:text-[45.5px] lg:text-[38px] xl:text-[45.5px] xl:mt-[36px]"
+            className="mt-4 font-script text-[27px] font-normal leading-[1.15] text-forest min-[375px]:text-[32px] sm:max-lg:text-[45.5px] lg:mt-[20px] lg:max-xl:text-[38px] xl:max-[1399px]:text-[54px] min-[1400px]:text-[60px] xl:whitespace-nowrap"
           >
             A Global Benchmark <br />
             <span className="ml-[0.6em]">for Modern Living</span>

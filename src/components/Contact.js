@@ -21,9 +21,9 @@ export default function Contact() {
             <span className="font-body text-[10px] uppercase leading-[1.8] tracking-[0.24em] text-gold-pale xl:mt-[2px] xl:leading-none">
               Register your interest
             </span>{" "}
-            <span className="mt-4 font-script text-[34px] font-normal leading-[1.15] min-[375px]:text-[38px] sm:text-[46px] xl:mt-[30px] xl:text-[45px]">
-              Speak with <br />
-              <span className="ml-[0.5em]">our Property Advisors</span>
+            <span className="mt-4 font-script text-[34px] font-normal leading-[1.15] min-[375px]:text-[38px] sm:text-[46px] lg:mt-[20px] xl:text-[60px]">
+              Speak with our <br />
+              <span className="ml-[0.5em]">Property Advisors</span>
             </span>
           </h2>
 

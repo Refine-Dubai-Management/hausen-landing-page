@@ -47,7 +47,7 @@ export default function Principles() {
           <span className="font-body text-[10px] font-normal uppercase leading-none tracking-[0.23em] text-gold-pale">
             Our development
           </span>{" "}
-          <span className="mt-2 whitespace-nowrap font-script text-[56px] font-normal leading-[1.2] sm:text-[66px] xl:mt-[21px]">
+          <span className="mt-2 whitespace-nowrap font-script text-[56px] font-normal leading-[1.2] sm:text-[66px] lg:mt-[20px] lg:text-[60px]">
             Principles
           </span>
         </h2>

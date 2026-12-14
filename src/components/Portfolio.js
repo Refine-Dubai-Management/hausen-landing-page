@@ -42,7 +42,7 @@ export default function Portfolio() {
         <div className="grid gap-8 lg:grid-cols-2 xl:grid-cols-[616px_1fr] xl:gap-0">
           <h2 className="flex flex-col">
             <span className="text-[10px] uppercase tracking-[0.3em] text-gold-deep">A proven</span>{" "}
-            <span className="mt-4 whitespace-nowrap font-script text-[40px] font-normal leading-[1.2] min-[375px]:text-[46px] sm:text-[60px] xl:mt-[30px] xl:text-[62px]">
+            <span className="mt-4 whitespace-nowrap font-script text-[40px] font-normal leading-[1.2] min-[375px]:text-[46px] sm:text-[60px] lg:mt-[20px] lg:text-[60px]">
               Global Footprint
             </span>
           </h2>

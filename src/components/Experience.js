@@ -28,7 +28,7 @@ export default function Experience() {
             <span className="text-[10px] uppercase tracking-[0.3em] text-gold-pale">
               Rooted in
             </span>{" "}
-            <span className="mt-1 font-script xl:mt-[7px] text-[56px] font-normal leading-[1.2] sm:text-[68px] xl:text-[78px]">
+            <span className="mt-1 font-script text-[56px] font-normal leading-[1.2] sm:text-[68px] lg:mt-[20px] lg:text-[60px]">
               Experience
             </span>
           </h2>

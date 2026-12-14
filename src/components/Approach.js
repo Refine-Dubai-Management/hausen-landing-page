@@ -37,7 +37,7 @@ export default function Approach() {
             <span className="text-[10px] uppercase tracking-[0.3em] text-gold-deep">
               Boutique in scale
             </span>{" "}
-            <span className="mt-[10px] whitespace-nowrap font-script text-[30px] font-normal leading-[1.2] min-[375px]:text-[36px] sm:text-[56px] lg:mt-[16px] lg:text-[44px]">
+            <span className="mt-[10px] whitespace-nowrap font-script text-[30px] font-normal leading-[1.2] min-[375px]:text-[36px] sm:max-lg:text-[56px] lg:mt-[16px] lg:max-xl:text-[44px] xl:mt-[20px] xl:max-[1399px]:text-[54px] min-[1400px]:text-[60px]">
               Exceptional in Detail
             </span>
           </h2>
