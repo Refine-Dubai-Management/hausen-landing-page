@@ -33,7 +33,7 @@ export default function Hero() {
             The Benchmark In
           </span>
           {" "}
-          <span className="mt-6 whitespace-nowrap font-script text-[44px] font-normal leading-[1.2] min-[375px]:text-[48px] sm:text-[56px]">
+          <span className="mt-6 whitespace-nowrap font-script text-[44px] font-normal leading-[1.2] min-[375px]:text-[48px] sm:text-[56px] lg:text-[80px]">
             Boutique Living
           </span>
         </h1>
