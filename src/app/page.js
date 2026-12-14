@@ -7,6 +7,7 @@ import Portfolio from "@/components/Portfolio";
 import Approach from "@/components/Approach";
 import VisionMission from "@/components/VisionMission";
 import Principles from "@/components/Principles";
+import Haus99 from "@/components/Haus99";
 
 export default function Home() {
   return (
@@ -21,6 +22,7 @@ export default function Home() {
         <Approach />
         <VisionMission />
         <Principles />
+        <Haus99 />
       </main>
     </>
   );
