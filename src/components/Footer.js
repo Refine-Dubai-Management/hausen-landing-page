@@ -25,7 +25,8 @@ const LEGAL = [
 
 const HEADING = "font-body text-[10px] uppercase leading-none tracking-[0.235em] text-gold-pale";
 const LIST = "mt-[17px] space-y-[17px] font-body text-[14px] font-light leading-[20px]";
-const LINK = "transition-colors hover:text-gold-light";
+// Padding with matching negative margin enlarges the tap area to 37px without moving the text.
+const LINK = "-my-[10px] inline-block py-[10px] transition-colors hover:text-gold-light";
 
 // The year is cached for a day, so the page stays prerendered and still rolls over on 1 January.
 async function CurrentYear() {
