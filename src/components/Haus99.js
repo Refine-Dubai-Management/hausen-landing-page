@@ -19,7 +19,7 @@ export default function Haus99() {
     <section
       id="haus-99"
       aria-labelledby="haus-99-heading"
-      className="grid bg-forest text-white lg:grid-cols-[700fr_740fr]"
+      className="grid bg-forest text-white lg:grid-cols-[calc(50%-20px)_1fr]"
     >
       {/* Left: building render */}
       <div className="relative aspect-[700/1011] max-h-[80vh] w-full lg:aspect-auto lg:max-h-none">

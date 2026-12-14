@@ -21,10 +21,10 @@ export default function Home() {
         <Hero />
         <About />
         <AtAGlance />
-        <Experience />
         <Portfolio />
         <Approach />
         <VisionMission />
+        <Experience />
         <Principles />
         <Haus99 />
         <Destination />

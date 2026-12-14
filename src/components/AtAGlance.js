@@ -14,15 +14,15 @@ export default function AtAGlance() {
         {/* Left: heading and key figures */}
         <div>
           <h2 className="flex flex-col">
-            <span className="text-[10px] uppercase tracking-[0.3em] text-gold-deep">
+            <span className="text-[10px] uppercase tracking-[0.3em] text-gold-deep xl:mt-[2px]">
               At a glance
             </span>{" "}
-            <span className="mt-4 whitespace-nowrap font-script text-[36px] font-normal leading-[1.2] min-[375px]:text-[42px] sm:text-[64px] lg:text-[54px] xl:text-[72px]">
+            <span className="mt-4 whitespace-nowrap font-script text-[36px] font-normal leading-[1.2] min-[375px]:text-[42px] sm:text-[64px] lg:text-[54px] xl:mt-[37px] xl:text-[69px]">
               Operational Reach
             </span>
           </h2>
 
-          <dl className="mt-10 flex flex-col gap-[36px] xl:mt-[74px]">
+          <dl className="mt-10 flex flex-col gap-[36px] xl:mt-[55px]">
             {STATS.map((stat) => (
               <div
                 key={stat.value}

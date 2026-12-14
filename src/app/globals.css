@@ -27,10 +27,11 @@
   --font-perfecto: var(--font-perfecto-face), cursive;
 }
 
-/* Shared page container: wide on large screens, with side padding that grows with the viewport. */
+/* Header and hero container: the 1440px Figma frame with 80px side padding (a 1280px box),
+   centred on wider screens so it stays on the same grid as every other section. */
 @utility container-site {
   width: 100%;
-  max-width: 1920px;
+  max-width: 1440px;
   margin-inline: auto;
   padding-inline: 1.5rem;
 
@@ -39,9 +40,6 @@
   }
   @variant lg {
     padding-inline: 5rem;
-  }
-  @variant 2xl {
-    padding-inline: 6rem;
   }
 }
 
