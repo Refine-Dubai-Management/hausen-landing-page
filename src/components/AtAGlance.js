@@ -31,7 +31,7 @@ export default function AtAGlance() {
                 <dt className="mt-[9px] max-w-[215px] font-body text-[14px] font-light leading-[23px] text-stone">
                   {stat.label}
                 </dt>
-                <dd className="font-body text-[73px] font-extralight leading-none text-ink">
+                <dd data-countup className="font-body text-[73px] font-extralight leading-none tabular-nums text-ink">
                   {stat.value}
                 </dd>
               </div>

@@ -13,11 +13,12 @@ export default function About() {
             fill
             sizes="(min-width: 1024px) 560px, 100vw"
             placeholder="blur"
+            data-about-image
             className="object-cover"
           />
         </div>
 
-        <div className="flex max-w-[460px] flex-col">
+        <div data-about-text className="flex max-w-[460px] flex-col">
           <h2 className="flex flex-col">
             <span className="eyebrow text-gold-deep">
               Homes with a clearer

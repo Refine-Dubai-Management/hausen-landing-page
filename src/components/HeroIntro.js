@@ -2,7 +2,10 @@
 
 import { useLayoutEffect } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { whenLoaderLeaves } from "@/lib/loader-signal";
+
+gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Hero entrance, played as the loader lifts. Elements are marked in the markup with
@@ -18,6 +21,10 @@ import { whenLoaderLeaves } from "@/lib/loader-signal";
  *   cta      buttons rise in turn
  *   bar      bottom bar line draws across, then its items fade in
  *   float    back-to-top and chat buttons fade in last
+ *
+ * Then, on scroll, a curtain: the hero holds still while the About section (and the rest
+ * of the page, in [data-cover]) slides up over it. The hero dims and eases back, and the
+ * About photo settles from a zoom as it arrives.
  */
 export default function HeroIntro() {
   useLayoutEffect(() => {
@@ -67,6 +74,72 @@ export default function HeroIntro() {
       return () => {
         stop();
         delay?.kill();
+      };
+    });
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const hero = document.querySelector("[data-hero]");
+      const cover = document.querySelector("[data-cover]");
+      if (!hero || !cover) return;
+
+      // Held with CSS sticky rather than a ScrollTrigger pin: smoother on phones and no
+      // layout shift. It sticks once its bottom meets the bottom of the screen, so a hero
+      // taller than the screen is still read in full first.
+      const setTop = () => {
+        hero.style.top = `min(0px, calc(100svh - ${hero.offsetHeight}px))`;
+      };
+      hero.style.position = "sticky";
+      setTop();
+      const resize = new ResizeObserver(setTop);
+      resize.observe(hero);
+
+      const cleanupCounts = [];
+      const range = { trigger: cover, start: "top bottom", end: "top top", scrub: true };
+      gsap
+        .timeline({ scrollTrigger: range })
+        .to("[data-hero-shade]", { opacity: 0.65, ease: "none" }, 0)
+        .to("[data-hero-content]", { y: -80, opacity: 0.3, scale: 0.97, ease: "none" }, 0)
+        .fromTo("[data-intro='bg']", { yPercent: 0 }, { yPercent: 6, ease: "none" }, 0);
+
+      // About arrives: the photo settles from a zoom, the text rises a little behind it.
+      gsap.fromTo(
+        "[data-about-image]",
+        { scale: 1.18 },
+        { scale: 1, ease: "none", scrollTrigger: { ...range, end: "top 20%" } },
+      );
+      gsap.fromTo(
+        "[data-about-text]",
+        { y: 90 },
+        { y: 0, ease: "none", scrollTrigger: { ...range, end: "top 20%" } },
+      );
+
+      // At a Glance: each figure counts up from zero when it comes into view. Leading
+      // zeros keep the width steady ("07" runs 00, 01 … 07; "2015" runs 0000 … 2015).
+      gsap.utils.toArray("[data-countup]").forEach((el) => {
+        const final = el.textContent.trim();
+        const target = Number.parseInt(final, 10);
+        if (!Number.isFinite(target)) return;
+        const counter = { value: 0 };
+        const show = () => {
+          el.textContent = String(Math.round(counter.value)).padStart(final.length, "0");
+        };
+        show();
+        gsap.to(counter, {
+          value: target,
+          duration: target > 100 ? 2.4 : 1.6,
+          ease: "power2.out",
+          onUpdate: show,
+          onComplete: () => (el.textContent = final),
+          scrollTrigger: { trigger: el, start: "top 85%", once: true },
+        });
+        cleanupCounts.push(() => (el.textContent = final));
+      });
+
+      return () => {
+        cleanupCounts.forEach((fn) => fn());
+        resize.disconnect();
+        hero.style.position = "";
+        hero.style.top = "";
       };
     });
 

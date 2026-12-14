@@ -54,12 +54,13 @@ export default function VisionMission() {
           <div
             className={`px-6 py-20 md:px-12 lg:max-w-[720px] lg:pb-[120px] xl:px-[140px] xl:pb-[144px] xl:pt-[139px] ${p.id === "vision" ? "lg:ml-auto" : ""}`}
           >
-            <div className="relative aspect-[300/340] w-full max-w-[300px] overflow-hidden">
+            {/* Full width of the text box on phones and tablets; 300px from desktop, as in Figma. */}
+            <div className="relative aspect-[300/340] w-full overflow-hidden lg:max-w-[300px]">
               <Image
                 src={p.image}
                 alt={p.alt}
                 fill
-                sizes="300px"
+                sizes="(min-width: 1024px) 300px, 100vw"
                 placeholder="blur"
                 className="object-cover"
               />

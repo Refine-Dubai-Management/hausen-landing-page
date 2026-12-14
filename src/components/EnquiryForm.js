@@ -151,7 +151,7 @@ export default function EnquiryForm({ idPrefix, intent = "register" }) {
 
       <div className="js-field mt-[36px]">
         <div className="flex items-start gap-[15px]">
-          <span className="relative mt-0 size-[16px] shrink-0">
+          <span className="relative mt-[3.5px] size-[16px] shrink-0">
             <input
               id={id("consent")}
               name="consent"

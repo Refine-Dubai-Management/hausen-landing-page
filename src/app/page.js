@@ -22,16 +22,19 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         <Hero />
-        <About />
-        <AtAGlance />
-        <Portfolio />
-        <Approach />
-        <VisionMission />
-        <Experience />
-        <Principles />
-        <Haus99 />
-        <Destination />
-        <Contact />
+        {/* Everything after the hero slides up over it (see HeroIntro). */}
+        <div data-cover className="relative z-10 bg-ivory shadow-[0_-30px_60px_rgba(0,0,0,0.35)]">
+          <About />
+          <AtAGlance />
+          <Portfolio />
+          <Approach />
+          <VisionMission />
+          <Experience />
+          <Principles />
+          <Haus99 />
+          <Destination />
+          <Contact />
+        </div>
       </main>
       <Footer />
       <EnquiryModal />
