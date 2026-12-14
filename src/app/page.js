@@ -12,6 +12,7 @@ import Destination from "@/components/Destination";
 import Contact from "@/components/Contact";
 import EnquiryModal from "@/components/EnquiryModal";
 import Footer from "@/components/Footer";
+import FloatingActions from "@/components/FloatingActions";
 
 export default function Home() {
   return (
@@ -32,6 +33,7 @@ export default function Home() {
       </main>
       <Footer />
       <EnquiryModal />
+      <FloatingActions />
     </>
   );
 }

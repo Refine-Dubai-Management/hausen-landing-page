@@ -64,6 +64,18 @@
   line-height: 1.2;
 }
 
+/* Chat assistant: each new message rises in gently. */
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;

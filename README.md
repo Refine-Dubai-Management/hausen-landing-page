@@ -16,17 +16,19 @@ Other scripts: `npm run build`, `npm start`, `npm run lint`.
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Live domain, e.g. `https://example.com`. Used for share images, canonical URL, `robots.txt` and `sitemap.xml`. Set it in the hosting provider before going live. |
-| `ENQUIRY_WEBHOOK_URL` | Server-only URL that receives enquiry form submissions as JSON (for example a CRM, Power Automate or Zapier webhook). Until it is set, the form shows visitors the email and phone number instead. Keep it secret: set it in the hosting provider, never in code. |
+| `ENQUIRY_WEBHOOK_URL` | Server-only URL that receives enquiry form and chat assistant submissions as JSON (for example a CRM, Power Automate or Zapier webhook). Until it is set, the form shows visitors the email and phone number instead. Keep it secret: set it in the hosting provider, never in code. |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Optional. Sales WhatsApp number in international format (for example 9715XXXXXXXX). When set, the chat assistant offers "Continue on WhatsApp" after a lead is sent; otherwise it offers the office phone number. Public by design, set before building. |
 
 ## Project structure
 
 ```
 src/
   app/            layout, page, actions.js (enquiry Server Action), icons, share image, robots.js, sitemap.js
-  components/     one file per page section, plus Header, Footer, EnquiryForm and EnquiryModal (GSAP pop-up)
+  components/     one file per page section, plus Header, Footer, EnquiryForm, EnquiryModal (GSAP pop-up) and FloatingActions (back to top and chat assistant)
   fonts/          WOFF2 web fonts (loaded with next/font/local)
   fonts/source/   original font files (masters, not served)
   lib/site.js     site name, description and URL
+  lib/chat-options.js  chat assistant answer options (bedrooms and budget bands are placeholders until confirmed)
 public/images/    section photography and the gold logo
 public/logo/      white logo and H mark (SVG)
 public/portfolio/ project photography
