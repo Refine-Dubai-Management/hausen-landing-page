@@ -22,20 +22,26 @@ Other scripts: `npm run build`, `npm start`, `npm run lint`.
 
 ```
 src/
-  app/            layout, page, icons, share image, robots.js, sitemap.js
-  components/     Header.js, Hero.js
+  app/            layout, page, actions.js (enquiry Server Action), icons, share image, robots.js, sitemap.js
+  components/     one file per page section, plus Header, Footer, EnquiryForm and EnquiryModal (GSAP pop-up)
   fonts/          WOFF2 web fonts (loaded with next/font/local)
   fonts/source/   original font files (masters, not served)
   lib/site.js     site name, description and URL
-public/images/    background and logo
+public/images/    section photography and the gold logo
+public/logo/      white logo and H mark (SVG)
+public/portfolio/ project photography
 ```
+
+Page order (matches the full-page Figma): Hero, About, At a Glance, Global Footprint, Our Approach, Vision and Mission, Rooted in Experience, Principles, Haus 99, Destination, Register Interest / Contact, Footer.
+
+Any link or button with `data-enquiry="register"` or `data-enquiry="brochure"` opens the enquiry pop-up. Without JavaScript it falls back to the form in the Contact section (`#register`).
 
 ## Brand
 
-- Fonts: Mangabird Sans (body), Andasia (script headings via `font-script`), Perfecto Calligraphy (`font-perfecto`, optional).
-- Colours: forest `#0b2017`, gold `#b39a64`, gold light `#d4bd8a`.
-- Page width: use the `container-site` utility for full-width rows (max 1920px with responsive side padding).
+- Fonts: Inter (body copy and labels, `font-body`), Mangabird Sans (navigation, hero and small capitals, `font-sans`), Cormorant Garamond (numerals and the Haus 99 title, `font-serif`), Andasia (script headings, `font-script`), Perfecto Calligraphy (`font-perfecto`, optional).
+- Colours: forest `#0b2017`, gold `#c1a36f`, gold light `#d4bd8a`, gold pale `#dccba3`, gold deep `#7d6235` (gold text on light backgrounds, for contrast), ivory `#fbfaf6`, sand `#f3efe6`.
+- Layout: built to the 1440px Figma frame. Section content sits on a centred 1200px grid; the header and hero use `container-site` (a centred 1280px box). On wider screens everything stays at Figma size and centred, while backgrounds and photos run full width. Split 50/50 sections keep their content in 720px halves against the centre line.
 
 ## Licences
 
-Andasia and Perfecto Calligraphy are personal-use versions. Buy commercial licences before launch.
+Andasia and Perfecto Calligraphy are personal-use versions. Buy commercial licences before launch. The personal-use Andasia draws every digit as a "personal use only" watermark, so never put numbers in a `font-script` heading. Inter and Cormorant Garamond are under the SIL Open Font License.
