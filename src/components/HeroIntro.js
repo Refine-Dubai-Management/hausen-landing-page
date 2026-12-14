@@ -135,6 +135,24 @@ export default function HeroIntro() {
         cleanupCounts.push(() => (el.textContent = final));
       });
 
+      // Global Footprint: the project cards rise in one after another, each photo settling
+      // from a zoom. Batched, so cards that enter together (a row on desktop) stagger, and
+      // stacked cards on phones each play as they arrive.
+      const cards = gsap.utils.toArray("[data-portfolio-card]");
+      gsap.set(cards, { autoAlpha: 0, y: 70 });
+      gsap.set("[data-portfolio-image]", { scale: 1.2 });
+      ScrollTrigger.batch(cards, {
+        start: "top 88%",
+        once: true,
+        onEnter: (batch) => {
+          gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.15, ease: "power3.out" });
+          gsap.to(
+            batch.map((card) => card.querySelector("[data-portfolio-image]")),
+            { scale: 1, duration: 1.6, stagger: 0.15, ease: "power2.out" },
+          );
+        },
+      });
+
       return () => {
         cleanupCounts.forEach((fn) => fn());
         resize.disconnect();

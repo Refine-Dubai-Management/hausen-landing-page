@@ -57,10 +57,11 @@ export default function Portfolio() {
 
         <ul className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6 xl:mt-[71px] xl:gap-8">
           {PROJECTS.map((project) => (
-            <li key={project.name}>
+            <li key={project.name} data-portfolio-card>
               <article className="flex h-full flex-col">
                 <div className="relative aspect-[276/330] w-full overflow-hidden">
                   <Image
+                    data-portfolio-image
                     src={project.image}
                     alt={project.alt}
                     fill
