@@ -11,7 +11,8 @@ export default function Contact() {
       aria-labelledby="contact-heading"
       className="relative overflow-hidden bg-forest text-white"
     >
-      <div data-contact-bg className="absolute inset-0">
+      {/* Taller than the section so it still covers it while drifting down (see HeroIntro). */}
+      <div data-contact-bg className="absolute inset-x-0 -top-[30%] bottom-0">
         <Image src="/images/banner.jpg" alt="" fill sizes="100vw" className="object-cover" />
       </div>
       <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-black/0 to-black/40" />

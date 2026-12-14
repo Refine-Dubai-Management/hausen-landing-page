@@ -296,7 +296,9 @@ export default function HeroIntro() {
       if (contact) {
         const contactRange = { trigger: contact, start: "top bottom", end: "top top", scrub: true };
         gsap.fromTo("[data-contact-inner]", { yPercent: -30, autoAlpha: 0.2 }, { yPercent: 0, autoAlpha: 1, ease: "none", scrollTrigger: contactRange });
-        gsap.fromTo("[data-contact-bg]", { yPercent: -20, scale: 1.15 }, { yPercent: 0, scale: 1.15, ease: "none", scrollTrigger: contactRange });
+        // The backdrop is 130% tall, starting 30% above the section; it drifts down to sit flush
+        // with the top, so its lower edge never rises above the bottom of the section.
+        gsap.fromTo("[data-contact-bg]", { yPercent: 0 }, { yPercent: 30 / 1.3, ease: "none", scrollTrigger: contactRange });
       }
 
       return () => {
