@@ -19,9 +19,10 @@ export default function About() {
 
         <div className="flex max-w-[460px] flex-col">
           <h2 className="flex flex-col">
-            <span className="text-[10px] uppercase tracking-[0.3em] text-gold">
+            <span className="text-[10px] uppercase tracking-[0.3em] text-gold-deep">
               Homes with a clearer
             </span>
+            {" "}
             <span className="mt-[26px] whitespace-nowrap font-script text-[50px] font-normal leading-[1.2] lg:text-[58px]">
               Point of View
             </span>
