@@ -11,6 +11,7 @@ import Haus99 from "@/components/Haus99";
 import Destination from "@/components/Destination";
 import Contact from "@/components/Contact";
 import EnquiryModal from "@/components/EnquiryModal";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -29,6 +30,7 @@ export default function Home() {
         <Destination />
         <Contact />
       </main>
+      <Footer />
       <EnquiryModal />
     </>
   );

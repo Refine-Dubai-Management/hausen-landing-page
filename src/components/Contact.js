@@ -35,7 +35,7 @@ export default function Contact() {
           <address className="mt-14 space-y-[26px] not-italic xl:mb-[5px] xl:mt-auto">
             <div>
               <p className={SMALL_LABEL}>Visit</p>
-              <p className="mt-[6px] font-body text-[18px] font-light leading-[30px] sm:text-[20px] sm:leading-[32.5px]">
+              <p className="mt-[6px] font-body text-[18px] font-light leading-[30px] sm:text-[20px] sm:leading-[32.5px] lg:text-[18px] lg:leading-[30px] xl:text-[20px] xl:leading-[32.5px]">
                 Office 604, Bay Square, Building 13
                 <br />
                 Business Bay, Dubai, UAE
@@ -45,7 +45,7 @@ export default function Contact() {
               <p className={SMALL_LABEL}>Call</p>
               <a
                 href="tel:+97145646387"
-                className="mt-[7px] inline-block font-body text-[18px] font-light leading-[30px] transition-colors hover:text-gold-light sm:text-[20px] sm:leading-[32.5px]"
+                className="mt-[7px] inline-block font-body text-[18px] font-light leading-[30px] transition-colors hover:text-gold-light sm:text-[20px] sm:leading-[32.5px] lg:text-[18px] lg:leading-[30px] xl:text-[20px] xl:leading-[32.5px]"
               >
                 +971 4 564 6387
               </a>
@@ -54,7 +54,7 @@ export default function Contact() {
               <p className={SMALL_LABEL}>Email</p>
               <a
                 href="mailto:info@hausen.ae"
-                className="mt-[7px] inline-block font-body text-[18px] font-light leading-[30px] transition-colors hover:text-gold-light sm:text-[20px] sm:leading-[32.5px]"
+                className="mt-[7px] inline-block font-body text-[18px] font-light leading-[30px] transition-colors hover:text-gold-light sm:text-[20px] sm:leading-[32.5px] lg:text-[18px] lg:leading-[30px] xl:text-[20px] xl:leading-[32.5px]"
               >
                 info@hausen.ae
               </a>
