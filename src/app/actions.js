@@ -68,6 +68,7 @@ async function forward(lead) {
   if (!webhook) {
     return {
       status: "error",
+      code: "not_connected",
       message:
         "Online enquiries are not connected yet. Please email info@hausen.ae or call +971 4 564 6387.",
     };
@@ -84,6 +85,7 @@ async function forward(lead) {
   } catch {
     return {
       status: "error",
+      code: "failed",
       message: "Sorry, we could not send your enquiry. Please try again or email info@hausen.ae.",
     };
   }
@@ -109,6 +111,7 @@ export async function submitChatLead(input) {
     firstName: pick(input?.firstName, 80),
     lastName: pick(input?.lastName, 80),
     phone: pick(input?.phone, 25),
+    lang: input?.lang === "ar" ? "Arabic" : "English",
   };
 
   const buyer = lead.role === "buyer";
@@ -125,11 +128,16 @@ export async function submitChatLead(input) {
       : CHAT_OPTIONS.client.includes(lead.client));
 
   if (!valid) {
-    return { status: "error", message: "Some details were missing. Please start again." };
+    return {
+      status: "error",
+      code: "invalid",
+      message: "Some details were missing. Please start again.",
+    };
   }
 
   return forward({
     type: "Chat assistant",
+    language: lead.lang,
     firstName: lead.firstName,
     lastName: lead.lastName,
     role: ROLES[lead.role],

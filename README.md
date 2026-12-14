@@ -29,6 +29,7 @@ src/
   fonts/source/   original font files (masters, not served)
   lib/site.js     site name, description and URL
   lib/chat-options.js  chat assistant answer options (bedrooms and budget bands are placeholders until confirmed)
+  lib/chat-copy.js     every chat assistant line in English and Arabic (Arabic to be reviewed by a native copywriter)
 public/images/    section photography and the gold logo
 public/logo/      white logo and H mark (SVG)
 public/portfolio/ project photography

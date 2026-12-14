@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { submitChatLead } from "@/app/actions";
 import { CHAT_OPTIONS } from "@/lib/chat-options";
+import { COPY } from "@/lib/chat-copy";
 
 // Optional: digits of the sales WhatsApp number, set in the hosting environment.
 const WHATSAPP = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
@@ -37,72 +38,45 @@ const COUNTRIES = [
 const QUICK_COUNTRIES = ["AE", "SA", "RU", "GB", "IN", "EG"];
 const NAME_RE = /^[\p{L}\p{M}' .-]{1,80}$/u;
 
-const options = (list) => list.map((label) => ({ value: label, label }));
+const options = (list) => list.map((value) => ({ value }));
 
-const ROLE_STEP = {
-  key: "role",
-  ask: () => "I'm here as a…",
-  options: [
-    { value: "buyer", label: "Buyer / Investor" },
-    { value: "broker", label: "Broker / Agent" },
-  ],
-};
-const FIRST_NAME = { key: "firstName", ask: () => "What's your first name?", input: "name" };
-const LAST_NAME = {
-  key: "lastName",
-  ask: (a) => `Thank you, ${a.firstName}. And your last name?`,
-  input: "name",
-};
-const PHONE = { key: "phone", ask: () => "Your phone number:", input: "phone" };
+const ROLE_STEP = { key: "role", options: [{ value: "buyer" }, { value: "broker" }] };
+const FIRST_NAME = { key: "firstName", input: "name" };
+const LAST_NAME = { key: "lastName", input: "name" };
+const PHONE = { key: "phone", input: "phone" };
 
 // Same seven-step path as the Mövenpick assistant; brokers get their own short path.
 const FLOWS = {
   buyer: [
     ROLE_STEP,
-    {
-      key: "intent",
-      ask: () => "What best describes your current buying intent?",
-      options: options(CHAT_OPTIONS.intent),
-    },
-    {
-      key: "bedrooms",
-      ask: () => "How many bedrooms are you interested in?",
-      options: options(CHAT_OPTIONS.bedrooms),
-    },
-    { key: "budget", ask: () => "What is your budget?", options: options(CHAT_OPTIONS.budget) },
+    { key: "intent", options: options(CHAT_OPTIONS.intent) },
+    { key: "bedrooms", options: options(CHAT_OPTIONS.bedrooms) },
+    { key: "budget", options: options(CHAT_OPTIONS.budget) },
     FIRST_NAME,
     LAST_NAME,
     PHONE,
   ],
   broker: [
     ROLE_STEP,
-    {
-      key: "client",
-      ask: () => "Do you have a client for Haus 99 right now?",
-      options: options(CHAT_OPTIONS.client),
-    },
+    { key: "client", options: options(CHAT_OPTIONS.client) },
     FIRST_NAME,
     LAST_NAME,
-    { key: "agency", ask: () => "Which agency are you with?", input: "agency" },
+    { key: "agency", input: "agency" },
     PHONE,
   ],
 };
 
-const INTRO = [
-  "Welcome to Hausen Developments.",
-  "Answer a few quick questions and one of our Property Advisors will share prices, the payment plan and availability for Haus 99. It takes under a minute.",
-];
+const INTRO = ["intro1", "intro2", "role"];
 
-const REVIEW_LABELS = {
-  role: "I am a",
-  intent: "Buying intent",
-  bedrooms: "Bedrooms",
-  budget: "Budget",
-  client: "Client",
-  agency: "Agency",
-  name: "Name",
-  phone: "Phone",
-};
+// What the visitor sees for a chosen answer, in the current language.
+function optionLabel(t, key, value) {
+  if (key === "role") return t.roles[value];
+  return t.options[value] ?? value;
+}
+
+// Arabic-Indic and Persian digits typed on Arabic keyboards become 0-9.
+const toLatinDigits = (value) =>
+  value.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (d) => String((d.charCodeAt(0) & 0xf) % 10));
 
 const reduceMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -125,6 +99,8 @@ export default function FloatingActions() {
   const [phase, setPhase] = useState("steps"); // steps | review | done | error
   const [errorMessage, setErrorMessage] = useState("");
   const [pending, startTransition] = useTransition();
+  const [lang, setLang] = useState("en");
+  const t = COPY[lang];
 
   const panelRef = useRef(null);
   const toggleRef = useRef(null);
@@ -146,23 +122,23 @@ export default function FloatingActions() {
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  const push = useCallback((from, text) => {
+  const push = useCallback((message) => {
     nextId.current += 1;
     const id = nextId.current;
-    setMessages((list) => [...list, { id, from, text }]);
+    setMessages((list) => [...list, { id, ...message }]);
   }, []);
 
   // The assistant "types" each line, one after another.
   const botSay = useCallback(
-    (lines, after) => {
+    (keys, vars, after) => {
       const gen = generation.current;
       const gap = reduceMotion() ? 120 : 650;
       setTyping(true);
-      lines.forEach((text, i) => {
+      keys.forEach((key, i) => {
         const timer = setTimeout(() => {
           if (gen !== generation.current) return;
-          push("bot", text);
-          if (i === lines.length - 1) {
+          push({ from: "bot", key, vars });
+          if (i === keys.length - 1) {
             setTyping(false);
             after?.();
           }
@@ -182,14 +158,14 @@ export default function FloatingActions() {
     setStepIndex(0);
     setPhase("steps");
     setErrorMessage("");
-    botSay([...INTRO, ROLE_STEP.ask()]);
+    botSay(INTRO);
   }, [botSay]);
 
   const openChat = () => {
     setOpen(true);
     if (!started) {
       setStarted(true);
-      botSay([...INTRO, ROLE_STEP.ask()]);
+      botSay(INTRO);
     }
   };
 
@@ -234,28 +210,28 @@ export default function FloatingActions() {
     if (log) log.scrollTo({ top: log.scrollHeight, behavior: reduceMotion() ? "auto" : "smooth" });
   }, [messages, typing, phase, stepIndex]);
 
-  const answer = (value, label) => {
-    push("you", label);
+  const answer = (value) => {
+    push(step.options ? { from: "you", key: step.key, value } : { from: "you", text: value, ltr: step.key === "phone" });
     const next = { ...answers, [step.key]: value };
     const nextFlow = FLOWS[next.role];
     const nextIndex = stepIndex + 1;
     setAnswers(next);
     setStepIndex(nextIndex);
     if (nextIndex < nextFlow.length) {
-      botSay([nextFlow[nextIndex].ask(next)]);
+      botSay([nextFlow[nextIndex].key], { firstName: next.firstName });
     } else {
       setPhase("waiting");
-      botSay(["Thank you. Please check your details below."], () => setPhase("review"));
+      botSay(["review"], undefined, () => setPhase("review"));
     }
   };
 
   const submit = () => {
     startTransition(async () => {
-      const result = await submitChatLead(answers);
+      const result = await submitChatLead({ ...answers, lang });
       if (result.status === "success") {
         setPhase("done");
       } else {
-        setErrorMessage(result.message);
+        setErrorMessage(result.code ?? "failed");
         setPhase("error");
       }
     });
@@ -275,29 +251,40 @@ export default function FloatingActions() {
         id="chat-panel"
         role="dialog"
         aria-labelledby="chat-title"
+        lang={lang}
+        dir={t.dir}
         tabIndex={-1}
         inert={!open}
         onKeyDown={(event) => event.key === "Escape" && closeChat()}
-        className={`pointer-events-auto invisible flex-col overflow-hidden bg-ivory text-forest shadow-[0_24px_60px_rgba(0,0,0,0.35)] outline-none max-md:fixed max-md:inset-x-3 max-md:bottom-3 max-md:h-[min(620px,calc(100dvh-24px))] md:h-[min(620px,calc(100dvh-120px))] md:w-[380px] md:origin-bottom-right ${open ? "flex" : "hidden"} border border-gold/50`}
+        className={`pointer-events-auto invisible flex-col overflow-hidden ${lang === "ar" ? "font-arabic" : ""} bg-ivory text-forest shadow-[0_24px_60px_rgba(0,0,0,0.35)] outline-none max-md:fixed max-md:inset-x-3 max-md:bottom-3 max-md:h-[min(620px,calc(100dvh-24px))] md:h-[min(620px,calc(100dvh-120px))] md:w-[380px] md:origin-bottom-right ${open ? "flex" : "hidden"} border border-gold/50`}
       >
-        <header className="flex items-center gap-3 border-b border-gold/30 bg-forest px-4 py-3 text-white">
-          <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full border border-gold/60">
+        <header className="flex items-center gap-2 border-b border-gold/30 bg-forest px-4 py-3 text-white">
+          <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full border border-gold/60">
             <Image src="/logo/hausen-mark-white.svg" alt="" width={18} height={19} />
           </span>
           <div className="min-w-0 flex-1">
-            <h2 id="chat-title" className="text-[15px] font-medium leading-tight">
-              Hausen Developments
+            <h2 id="chat-title" dir="ltr" className="truncate text-[15px] font-medium leading-tight rtl:text-right">
+              {t.title}
             </h2>
             <p className="mt-0.5 flex items-center gap-1.5 text-[12px] font-light text-white/75">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-gold-light" />
-              Property Advisors
+              {t.subtitle}
             </p>
           </div>
           <button
             type="button"
+            onClick={() => setLang(lang === "en" ? "ar" : "en")}
+            aria-label={t.switchAria}
+            lang={lang === "en" ? "ar" : "en"}
+            className={`h-7 shrink-0 rounded-full border border-gold/60 px-2.5 text-[11px] font-medium text-gold-light transition-colors hover:bg-gold hover:text-forest ${lang === "en" ? "font-arabic" : "font-body"}`}
+          >
+            {t.switchLabel}
+          </button>
+          <button
+            type="button"
             onClick={restart}
-            className="grid size-9 place-items-center rounded-full text-white/70 transition-colors hover:text-gold-light"
-            aria-label="Start again"
+            className="grid size-8 shrink-0 place-items-center rounded-full text-white/70 transition-colors hover:text-gold-light"
+            aria-label={t.restart}
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" strokeLinecap="round" strokeLinejoin="round" />
@@ -306,8 +293,8 @@ export default function FloatingActions() {
           <button
             type="button"
             onClick={closeChat}
-            className="grid size-9 place-items-center rounded-full text-white/70 transition-colors hover:text-gold-light"
-            aria-label="Close chat"
+            className="grid size-8 shrink-0 place-items-center rounded-full text-white/70 transition-colors hover:text-gold-light"
+            aria-label={t.close}
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
@@ -318,7 +305,7 @@ export default function FloatingActions() {
         {/* Progress */}
         <div
           role="progressbar"
-          aria-label="Progress"
+          aria-label={t.progress}
           aria-valuemin={0}
           aria-valuemax={flow.length}
           aria-valuenow={answered}
@@ -340,19 +327,25 @@ export default function FloatingActions() {
                 key={m.id}
                 className={`motion-safe:animate-[chat-in_0.35s_ease-out] max-w-[85%] px-3.5 py-2.5 text-[14px] leading-[1.45] ${
                   m.from === "bot"
-                    ? "self-start rounded-[14px] rounded-bl-[4px] bg-sand"
-                    : "self-end rounded-[14px] rounded-br-[4px] bg-forest text-white"
+                    ? "self-start rounded-[14px] rounded-es-[4px] bg-sand"
+                    : "self-end rounded-[14px] rounded-ee-[4px] bg-forest text-white"
                 }`}
               >
-                <span className="sr-only">{m.from === "bot" ? "Hausen: " : "You: "}</span>
-                {m.text}
+                <span className="sr-only">{m.from === "bot" ? t.botPrefix : t.youPrefix}</span>
+                {m.from === "bot" ? (
+                  t.say[m.key](m.vars ?? {})
+                ) : m.key ? (
+                  optionLabel(t, m.key, m.value)
+                ) : (
+                  <bdi dir={m.ltr ? "ltr" : undefined}>{m.text}</bdi>
+                )}
               </li>
             ))}
           </ol>
 
           {typing && (
             <p className="mt-3 flex w-fit items-center gap-1 rounded-[14px] bg-sand px-3.5 py-3">
-              <span className="sr-only">Hausen is typing</span>
+              <span className="sr-only">{t.typing}</span>
               {[0, 1, 2].map((i) => (
                 <span
                   key={i}
@@ -371,19 +364,19 @@ export default function FloatingActions() {
                     <li key={o.value}>
                       <button
                         type="button"
-                        onClick={() => answer(o.value, o.label)}
-                        className="flex w-full items-center justify-between rounded-[10px] border border-forest/20 bg-white px-3.5 py-2.5 text-left text-[14px] font-medium transition-colors hover:border-gold hover:bg-gold/10"
+                        onClick={() => answer(o.value)}
+                        className="flex w-full items-center justify-between rounded-[10px] border border-forest/20 bg-white px-3.5 py-2.5 text-start text-[14px] font-medium transition-colors hover:border-gold hover:bg-gold/10"
                       >
-                        {o.label}
-                        <span aria-hidden="true" className="text-gold-deep">›</span>
+                        {optionLabel(t, step.key, o.value)}
+                        <span aria-hidden="true" className="text-gold-deep rtl:rotate-180">›</span>
                       </button>
                     </li>
                   ))}
                 </ul>
               )}
-              {step.input === "phone" && <PhoneStep onDone={(v) => answer(v, v)} />}
+              {step.input === "phone" && <PhoneStep t={t} onDone={answer} />}
               {(step.input === "name" || step.input === "agency") && (
-                <TextStep key={step.key} step={step} onDone={(v) => answer(v, v)} />
+                <TextStep key={step.key} t={t} step={step} vars={answers} onDone={answer} />
               )}
             </div>
           )}
@@ -391,10 +384,12 @@ export default function FloatingActions() {
           {phase === "review" && (
             <div className="mt-4 rounded-[12px] border border-forest/15 bg-white p-4 motion-safe:animate-[chat-in_0.35s_ease-out]">
               <dl>
-                {reviewRows(answers).map(([label, value]) => (
+                {reviewRows(t, answers).map(([label, value, ltr]) => (
                   <div key={label} className="grid grid-cols-[96px_1fr] gap-2 border-b border-forest/10 py-2 text-[12.5px] last:border-0">
                     <dt className="font-medium text-forest/60">{label}</dt>
-                    <dd className="break-words">{value}</dd>
+                    <dd className="break-words">
+                      <bdi dir={ltr ? "ltr" : undefined}>{value}</bdi>
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -405,7 +400,7 @@ export default function FloatingActions() {
                   disabled={pending}
                   className="h-10 rounded-[8px] border border-forest/25 text-[12px] font-medium transition-colors hover:border-forest"
                 >
-                  Edit
+                  {t.edit}
                 </button>
                 <button
                   type="button"
@@ -413,7 +408,7 @@ export default function FloatingActions() {
                   disabled={pending}
                   className="h-10 rounded-[8px] bg-forest text-[12px] font-medium text-white transition-colors hover:bg-[#063120] disabled:opacity-70"
                 >
-                  {pending ? "Sending…" : "Send"}
+                  {pending ? t.sending : t.send}
                 </button>
               </div>
             </div>
@@ -426,13 +421,15 @@ export default function FloatingActions() {
             >
               {phase === "done" ? (
                 <>
-                  <p className="font-serif text-[22px] leading-tight">Thank you, {answers.firstName}</p>
-                  <p className="mt-2 text-[13px] leading-[1.5] text-forest/75">
-                    One of our Property Advisors will be in touch with you shortly.
+                  <p className={`text-[22px] leading-tight ${lang === "ar" ? "font-medium" : "font-serif"}`}>
+                    {t.thanks(answers.firstName)}
                   </p>
+                  <p className="mt-2 text-[13px] leading-[1.5] text-forest/75">{t.followUp}</p>
                 </>
               ) : (
-                <p className="text-[13px] leading-[1.5] text-[#9d2929]">{errorMessage}</p>
+                <p className="text-[13px] leading-[1.5] text-[#9d2929]">
+                  {t.errors[errorMessage] ?? t.errors.failed}
+                </p>
               )}
               <div className="mt-4 flex flex-col gap-2">
                 {phase === "error" && (
@@ -442,24 +439,26 @@ export default function FloatingActions() {
                     disabled={pending}
                     className="h-10 rounded-[8px] bg-forest text-[12px] font-medium text-white disabled:opacity-70"
                   >
-                    {pending ? "Sending…" : "Try again"}
+                    {pending ? t.sending : t.tryAgain}
                   </button>
                 )}
                 {WHATSAPP ? (
                   <a
-                    href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello, I am interested in Haus 99.")}`}
+                    href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t.whatsappText)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="grid h-10 place-items-center rounded-[8px] bg-[#1f7a3f] text-[12px] font-medium text-white transition-colors hover:bg-[#176532]"
                   >
-                    Continue on WhatsApp
+                    {t.whatsapp}
                   </a>
                 ) : (
                   <a
                     href={OFFICE_PHONE.href}
                     className="grid h-10 place-items-center rounded-[8px] border border-forest/25 text-[12px] font-medium transition-colors hover:border-forest"
                   >
-                    Call {OFFICE_PHONE.label}
+                    <span>
+                      {t.call} <bdi dir="ltr">{OFFICE_PHONE.label}</bdi>
+                    </span>
                   </a>
                 )}
                 <button
@@ -467,7 +466,7 @@ export default function FloatingActions() {
                   onClick={restart}
                   className="h-10 text-[12px] font-medium text-forest/70 underline-offset-4 hover:underline"
                 >
-                  Start again
+                  {t.restart}
                 </button>
               </div>
             </div>
@@ -480,7 +479,7 @@ export default function FloatingActions() {
         <button
           type="button"
           onClick={scrollToTop}
-          aria-label="Back to top"
+          aria-label={t.backToTop}
           tabIndex={showTop ? 0 : -1}
           aria-hidden={!showTop}
           className={`${ROUND_BUTTON} transition-[opacity,transform] duration-300 ${
@@ -497,7 +496,7 @@ export default function FloatingActions() {
             aria-hidden="true"
             className="pointer-events-none absolute right-[calc(100%+12px)] top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-forest px-4 py-2 text-[12px] font-medium text-white opacity-0 shadow-lg transition-opacity duration-300 group-hover:opacity-100 max-md:hidden"
           >
-            Talk to us
+            {t.talk}
           </span>
           <button
             ref={toggleRef}
@@ -505,7 +504,7 @@ export default function FloatingActions() {
             onClick={open ? closeChat : openChat}
             aria-expanded={open}
             aria-controls="chat-panel"
-            aria-label={open ? "Close chat" : "Talk to us"}
+            aria-label={open ? t.close : t.talk}
             className={ROUND_BUTTON}
           >
             {open ? (
@@ -528,18 +527,19 @@ export default function FloatingActions() {
   );
 }
 
-function reviewRows(a) {
-  const rows = [[REVIEW_LABELS.role, a.role === "broker" ? "Broker / Agent" : "Buyer / Investor"]];
+function reviewRows(t, a) {
+  const label = (key) => optionLabel(t, key, a[key]);
+  const rows = [[t.review.role, label("role")]];
   if (a.role === "broker") {
-    rows.push([REVIEW_LABELS.client, a.client], [REVIEW_LABELS.agency, a.agency]);
+    rows.push([t.review.client, label("client")], [t.review.agency, a.agency]);
   } else {
     rows.push(
-      [REVIEW_LABELS.intent, a.intent],
-      [REVIEW_LABELS.bedrooms, a.bedrooms],
-      [REVIEW_LABELS.budget, a.budget],
+      [t.review.intent, label("intent")],
+      [t.review.bedrooms, label("bedrooms")],
+      [t.review.budget, label("budget")],
     );
   }
-  rows.push([REVIEW_LABELS.name, `${a.firstName} ${a.lastName}`], [REVIEW_LABELS.phone, a.phone]);
+  rows.push([t.review.name, `${a.firstName} ${a.lastName}`], [t.review.phone, a.phone, true]);
   return rows;
 }
 
@@ -548,7 +548,7 @@ const FIELD =
 const CONTINUE =
   "h-10 rounded-full bg-forest px-5 text-[12px] font-medium text-white transition-colors hover:bg-[#063120]";
 
-function TextStep({ step, onDone }) {
+function TextStep({ t, step, vars, onDone }) {
   const [value, setValue] = useState("");
   const [error, setError] = useState("");
   const isName = step.input === "name";
@@ -558,7 +558,7 @@ function TextStep({ step, onDone }) {
     event.preventDefault();
     const v = value.trim().replace(/\s+/g, " ");
     if (isName ? !NAME_RE.test(v) : v.length < 2) {
-      setError(isName ? "Please enter a name using letters only." : "Please enter your agency name.");
+      setError(isName ? t.errors.name : t.errors.agency);
       return;
     }
     onDone(v.slice(0, isName ? 80 : 120));
@@ -567,7 +567,7 @@ function TextStep({ step, onDone }) {
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-2">
       <label htmlFor={id} className="sr-only">
-        {step.ask({ firstName: "" })}
+        {t.say[step.key](vars)}
       </label>
       <input
         id={id}
@@ -579,7 +579,7 @@ function TextStep({ step, onDone }) {
         }}
         autoComplete={step.key === "firstName" ? "given-name" : step.key === "lastName" ? "family-name" : "organization"}
         maxLength={isName ? 80 : 120}
-        placeholder={step.key === "agency" ? "Agency name" : step.key === "firstName" ? "First name" : "Last name"}
+        placeholder={t.placeholders[step.key]}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
         className={FIELD}
@@ -590,13 +590,13 @@ function TextStep({ step, onDone }) {
         </p>
       )}
       <button type="submit" className={`${CONTINUE} self-end`}>
-        Continue
+        {t.continue}
       </button>
     </form>
   );
 }
 
-function PhoneStep({ onDone }) {
+function PhoneStep({ t, onDone }) {
   const [country, setCountry] = useState("AE");
   const [number, setNumber] = useState("");
   const [error, setError] = useState("");
@@ -604,9 +604,9 @@ function PhoneStep({ onDone }) {
 
   const submit = (event) => {
     event.preventDefault();
-    const digits = number.replace(/\D/g, "").replace(/^0+/, "");
+    const digits = toLatinDigits(number).replace(/\D/g, "").replace(/^0+/, "");
     if (digits.length < 6 || digits.length > 14) {
-      setError("Please enter a valid phone number.");
+      setError(t.errors.phone);
       return;
     }
     onDone(`${dial} ${digits}`);
@@ -614,7 +614,7 @@ function PhoneStep({ onDone }) {
 
   return (
     <form onSubmit={submit} noValidate className="rounded-[12px] border border-forest/15 bg-white p-3.5">
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Quick country choice">
+      <div className="flex flex-wrap gap-1.5" dir="ltr" role="group" aria-label={t.quickCountry}>
         {QUICK_COUNTRIES.map((code) => (
           <button
             key={code}
@@ -629,9 +629,9 @@ function PhoneStep({ onDone }) {
           </button>
         ))}
       </div>
-      <div className="mt-3 flex gap-2">
+      <div dir="ltr" className="mt-3 flex gap-2">
         <label htmlFor="chat-country" className="sr-only">
-          Country code
+          {t.countryCode}
         </label>
         <select
           id="chat-country"
@@ -646,7 +646,7 @@ function PhoneStep({ onDone }) {
           ))}
         </select>
         <label htmlFor="chat-phone" className="sr-only">
-          Phone number
+          {t.phoneLabel}
         </label>
         <input
           id="chat-phone"
@@ -672,11 +672,11 @@ function PhoneStep({ onDone }) {
         </p>
       )}
       <p id="chat-phone-note" className="mt-3 text-[12px] leading-[1.45] text-forest/70">
-        By continuing, you agree to be contacted by Hausen Developments about Haus 99.
+        {t.consent}
       </p>
       <div className="mt-3 flex justify-end">
         <button type="submit" className={CONTINUE}>
-          Continue
+          {t.continue}
         </button>
       </div>
     </form>

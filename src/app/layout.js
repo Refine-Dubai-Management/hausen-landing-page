@@ -1,5 +1,5 @@
 import localFont from "next/font/local";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Cormorant_Garamond, IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -29,6 +29,16 @@ const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-cormorant-face",
+  display: "swap",
+  preload: false,
+});
+
+// Arabic for the chat assistant (`font-arabic`). Open Font License; not preloaded, so it is
+// only downloaded when a visitor switches the chat to Arabic.
+const plexArabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500"],
+  variable: "--font-arabic-face",
   display: "swap",
   preload: false,
 });
@@ -79,7 +89,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${mangabird.variable} ${inter.variable} ${cormorant.variable} ${andasia.variable} ${perfecto.variable} h-full antialiased`}
+      className={`${mangabird.variable} ${inter.variable} ${cormorant.variable} ${plexArabic.variable} ${andasia.variable} ${perfecto.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
