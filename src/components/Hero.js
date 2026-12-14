@@ -8,16 +8,18 @@ const LOCATIONS = ["Romania", "Georgia", "UAE"];
 export default function Hero() {
   return (
     <section data-hero className="relative flex min-h-svh flex-col overflow-hidden bg-forest text-white">
-      {/* Background */}
-      <Image
-        data-intro="bg"
-        src="/images/banner.jpg"
-        alt=""
-        fill
-        preload
-        sizes="100vw"
-        className="object-cover"
-      />
+      {/* Background (in its own box: the section itself becomes sticky on scroll). */}
+      <div className="absolute inset-0">
+        <Image
+          data-intro="bg"
+          src="/images/banner.jpg"
+          alt=""
+          fill
+          preload
+          sizes="100vw"
+          className="object-cover"
+        />
+      </div>
 
       {/* Darkens as the next section slides over the hero. */}
       <div data-hero-shade aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 bg-black opacity-0" />

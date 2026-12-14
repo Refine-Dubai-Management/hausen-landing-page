@@ -3,9 +3,9 @@ import approachImage from "../../public/images/approach.jpg";
 
 export default function Approach() {
   return (
-    <section id="approach" className="grid lg:grid-cols-2">
+    <section id="approach" className="grid overflow-hidden lg:grid-cols-2">
       {/* Left: label and framed image on deep green */}
-      <div className="bg-[linear-gradient(160deg,#1d4733_0%,#0f2a1d_55%,#0a1b12_100%)] text-white">
+      <div data-approach-left className="bg-[linear-gradient(160deg,#1d4733_0%,#0f2a1d_55%,#0a1b12_100%)] text-white">
         {/* Content box: half of the 1440px Figma frame, kept against the centre line on wide screens. */}
         <div className="flex flex-col items-center px-6 pb-20 pt-14 lg:ml-auto lg:max-w-[720px] lg:pb-[152px] lg:pt-[63px]">
           <p className="eyebrow text-white/85">Our approach</p>
@@ -31,7 +31,7 @@ export default function Approach() {
       </div>
 
       {/* Right: heading and copy on ivory */}
-      <div className="bg-ivory text-forest">
+      <div data-approach-right className="bg-ivory text-forest">
         <div className="px-6 py-20 md:px-12 lg:max-w-[720px] lg:pb-20 lg:pr-12 lg:pt-[120px] xl:pl-[109px]">
           <h2 className="flex flex-col">
             <span className="eyebrow text-gold-deep">

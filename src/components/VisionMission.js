@@ -47,7 +47,7 @@ const PANELS = [
 
 export default function VisionMission() {
   return (
-    <section aria-label="Our vision and mission" className="grid lg:grid-cols-2">
+    <section data-vm aria-label="Our vision and mission" className="grid lg:grid-cols-2">
       {PANELS.map((p) => (
         <div key={p.id} id={p.id} className={p.panel}>
           {/* Content box: half of the 1440px Figma frame, kept against the centre line on wide screens. */}
@@ -62,6 +62,7 @@ export default function VisionMission() {
                 fill
                 sizes="(min-width: 1024px) 300px, 100vw"
                 placeholder="blur"
+                data-vm-image
                 className="object-cover"
               />
             </div>

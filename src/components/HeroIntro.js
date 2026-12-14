@@ -153,6 +153,43 @@ export default function HeroIntro() {
         },
       });
 
+      // Our Approach: as the section scrolls in, the green panel slides across from the
+      // left to its place and the text panel rises from below, both tied to the scroll.
+      const approach = document.querySelector("#approach");
+      if (approach) {
+        gsap
+          .timeline({ scrollTrigger: { trigger: approach, start: "top bottom", end: "top 25%", scrub: 0.6 } })
+          .fromTo("[data-approach-left]", { xPercent: -100 }, { xPercent: 0, ease: "none" }, 0)
+          .fromTo("[data-approach-right]", { y: 220, autoAlpha: 0 }, { y: 0, autoAlpha: 1, ease: "none" }, 0);
+      }
+
+      // Vision and Mission: the whole section opens out from an inset panel to full width
+      // as it scrolls in, while its photos drift inside their frames.
+      const vm = document.querySelector("[data-vm]");
+      if (vm) {
+        gsap.fromTo(
+          vm,
+          { clipPath: "inset(12% 7% 0% 7%)" },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            ease: "none",
+            scrollTrigger: { trigger: vm, start: "top bottom", end: "top 15%", scrub: 0.6 },
+          },
+        );
+        gsap.utils.toArray("[data-vm-image]").forEach((img) => {
+          gsap.fromTo(
+            img,
+            { yPercent: -8, scale: 1.18 },
+            {
+              yPercent: 8,
+              scale: 1.18,
+              ease: "none",
+              scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true },
+            },
+          );
+        });
+      }
+
       return () => {
         cleanupCounts.forEach((fn) => fn());
         resize.disconnect();
