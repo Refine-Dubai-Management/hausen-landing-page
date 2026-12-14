@@ -95,12 +95,14 @@ export default function Haus99() {
           <div className="mt-[77px] flex flex-wrap gap-4">
             <a
               href="#register"
+              data-enquiry="register"
               className="flex h-[41px] w-[200px] items-center justify-center bg-gold font-body text-[10px] font-medium uppercase tracking-[0.18em] text-forest transition-colors hover:bg-gold-light"
             >
               Register your interest
             </a>
             <a
-              href="#contact"
+              href="#register"
+              data-enquiry="brochure"
               className="flex h-[41px] w-[175px] items-center justify-center border border-gold font-body text-[10px] uppercase tracking-[0.18em] text-gold-light transition-colors hover:bg-gold hover:text-forest"
             >
               Download brochure

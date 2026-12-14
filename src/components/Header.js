@@ -60,12 +60,13 @@ export default function Header() {
           />
         </button>
 
-        <Link
+        <a
           href="#register"
+          data-enquiry="register"
           className="flex items-center justify-center border border-white px-5 py-3 text-[10px] uppercase tracking-[0.22em] text-white transition-colors hover:border-gold hover:bg-gold sm:h-[52px] sm:w-[198px] sm:p-0"
         >
           Register Interest
-        </Link>
+        </a>
       </div>
 
       {/* Mobile menu panel */}

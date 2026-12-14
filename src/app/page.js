@@ -9,6 +9,8 @@ import VisionMission from "@/components/VisionMission";
 import Principles from "@/components/Principles";
 import Haus99 from "@/components/Haus99";
 import Destination from "@/components/Destination";
+import Contact from "@/components/Contact";
+import EnquiryModal from "@/components/EnquiryModal";
 
 export default function Home() {
   return (
@@ -25,7 +27,9 @@ export default function Home() {
         <Principles />
         <Haus99 />
         <Destination />
+        <Contact />
       </main>
+      <EnquiryModal />
     </>
   );
 }

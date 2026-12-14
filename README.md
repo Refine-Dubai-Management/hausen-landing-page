@@ -16,6 +16,7 @@ Other scripts: `npm run build`, `npm start`, `npm run lint`.
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Live domain, e.g. `https://example.com`. Used for share images, canonical URL, `robots.txt` and `sitemap.xml`. Set it in the hosting provider before going live. |
+| `ENQUIRY_WEBHOOK_URL` | Server-only URL that receives enquiry form submissions as JSON (for example a CRM, Power Automate or Zapier webhook). Until it is set, the form shows visitors the email and phone number instead. Keep it secret: set it in the hosting provider, never in code. |
 
 ## Project structure
 
