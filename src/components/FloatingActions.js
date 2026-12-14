@@ -90,6 +90,7 @@ const ROUND_BUTTON =
  */
 export default function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
+  const [lift, setLift] = useState(0);
   const [open, setOpen] = useState(false);
   const [started, setStarted] = useState(false);
   const [messages, setMessages] = useState([]);
@@ -114,10 +115,20 @@ export default function FloatingActions() {
 
   // Back-to-top appears once the visitor has scrolled past the hero.
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > window.innerHeight * 0.8);
+    const onScroll = () => {
+      setShowTop(window.scrollY > window.innerHeight * 0.8);
+      // At the very top, sit above the hero's bottom bar instead of covering it.
+      const bar = document.querySelector('[data-intro="bar"]');
+      const covers = bar && window.scrollY < 40 && bar.getBoundingClientRect().bottom > window.innerHeight - 100;
+      setLift(covers ? bar.offsetHeight + 16 : 0);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
@@ -475,7 +486,11 @@ export default function FloatingActions() {
       </section>
 
       {/* The two round buttons */}
-      <div className={`flex items-center gap-3 ${open ? "max-md:hidden" : ""}`}>
+      <div
+        data-intro="float"
+        style={{ transform: `translateY(${open ? 0 : -lift}px)` }}
+        className={`flex items-center gap-3 transition-transform duration-500 ease-out ${open ? "max-md:hidden" : ""}`}
+      >
         <button
           type="button"
           onClick={scrollToTop}

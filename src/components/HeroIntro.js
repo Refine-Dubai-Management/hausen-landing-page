@@ -1,0 +1,77 @@
+"use client";
+
+import { useLayoutEffect } from "react";
+import gsap from "gsap";
+import { whenLoaderLeaves } from "@/lib/loader-signal";
+
+/**
+ * Hero entrance, played as the loader lifts. Elements are marked in the markup with
+ * data-intro="…"; start states are set here at runtime, so with JavaScript off or
+ * reduced motion on, everything simply shows.
+ *
+ *   bg       background settles from a slow zoom
+ *   header   navigation, menu button and Register Interest drop in
+ *   logo     rises and sharpens into place
+ *   eyebrow  fades up
+ *   script   "Boutique Living" is written on, left to right
+ *   tagline  fades up
+ *   cta      buttons rise in turn
+ *   bar      bottom bar line draws across, then its items fade in
+ *   float    back-to-top and chat buttons fade in last
+ */
+export default function HeroIntro() {
+  useLayoutEffect(() => {
+    // The page always opens on the hero unless the address asks for a section.
+    if (!window.location.hash) window.scrollTo(0, 0);
+
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const q = (name) => gsap.utils.toArray(`[data-intro="${name}"]`);
+      const ease = "power3.out";
+      const tl = gsap.timeline({ paused: true, defaults: { ease } });
+
+      gsap.set(q("bg"), { scale: 1.12, transformOrigin: "50% 45%" });
+      gsap.set(q("header"), { autoAlpha: 0, y: -16 });
+      gsap.set(q("logo"), { autoAlpha: 0, y: 36, scale: 0.94, filter: "blur(6px)" });
+      gsap.set(q("eyebrow"), { autoAlpha: 0, y: 14 });
+      // Wider than the text box so the script's swashes are never clipped.
+      gsap.set(q("script"), { clipPath: "inset(-40% 110% -40% -10%)" });
+      gsap.set(q("tagline"), { autoAlpha: 0, y: 18 });
+      gsap.set(q("cta"), { autoAlpha: 0, y: 22 });
+      gsap.set(q("bar"), { clipPath: "inset(0% 100% 0% 0%)" });
+      gsap.set(q("bar-item"), { autoAlpha: 0, y: 12 });
+      gsap.set(q("float"), { autoAlpha: 0 });
+
+      tl.to(q("bg"), { scale: 1, duration: 2.8, ease: "power2.out" }, 0)
+        .to(q("logo"), { autoAlpha: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 1.4, ease: "expo.out" }, 0.1)
+        .to(q("header"), { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.06 }, 0.35)
+        .to(q("eyebrow"), { autoAlpha: 1, y: 0, duration: 0.9 }, 0.5)
+        .to(q("script"), { clipPath: "inset(-40% -10% -40% -10%)", duration: 1.6, ease: "power2.inOut" }, 0.65)
+        .to(q("tagline"), { autoAlpha: 1, y: 0, duration: 1 }, 1.15)
+        .to(q("cta"), { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.12 }, 1.3)
+        .to(q("bar"), { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "power3.inOut" }, 1.2)
+        .to(q("bar-item"), { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.07 }, 1.6)
+        .to(q("float"), { autoAlpha: 1, duration: 0.8 }, 1.9)
+        // Hand the elements back to their stylesheet so hover effects and resizing behave.
+        .set([...q("header"), ...q("logo"), ...q("script"), ...q("cta"), ...q("bar")], {
+          clearProps: "transform,opacity,visibility,filter,clipPath",
+        })
+        // Opacity only: the buttons' own transform (lifted above the hero bar) stays.
+        .set(q("float"), { clearProps: "opacity,visibility" });
+
+      let delay;
+      const stop = whenLoaderLeaves(() => {
+        delay = gsap.delayedCall(0.3, () => tl.play());
+      });
+
+      return () => {
+        stop();
+        delay?.kill();
+      };
+    });
+
+    return () => mm.revert();
+  }, []);
+
+  return null;
+}

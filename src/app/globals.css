@@ -65,6 +65,39 @@
   line-height: 1.2;
 }
 
+/* Page loader (see Loader.js). The page cannot scroll while it is up. */
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+}
+
+/* Start states, so nothing flashes before the loader's animation takes over. */
+.loader [data-loader-logo] {
+  opacity: 0;
+}
+.loader [data-loader-bar] {
+  transform: scaleX(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader [data-loader-logo] {
+    opacity: 1;
+  }
+  .loader [data-loader-bar] {
+    transform: none;
+  }
+}
+
+/* Failsafe: if JavaScript never runs, the loader steps aside after 8 seconds. */
+.loader {
+  animation: loader-failsafe 0s linear 8s forwards;
+}
+@keyframes loader-failsafe {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
 /* Chat assistant: each new message rises in gently. */
 @keyframes chat-in {
   from {

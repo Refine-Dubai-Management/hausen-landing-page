@@ -13,6 +13,8 @@ import Contact from "@/components/Contact";
 import EnquiryModal from "@/components/EnquiryModal";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
+import Loader from "@/components/Loader";
+import HeroIntro from "@/components/HeroIntro";
 
 export default function Home() {
   return (
@@ -34,6 +36,8 @@ export default function Home() {
       <Footer />
       <EnquiryModal />
       <FloatingActions />
+      <HeroIntro />
+      <Loader />
     </>
   );
 }
