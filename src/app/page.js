@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import AtAGlance from "@/components/AtAGlance";
 import Portfolio from "@/components/Portfolio";
+import Approach from "@/components/Approach";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
         <About />
         <AtAGlance />
         <Portfolio />
+        <Approach />
       </main>
     </>
   );
