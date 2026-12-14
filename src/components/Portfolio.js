@@ -46,7 +46,7 @@ export default function Portfolio() {
               Global Footprint
             </span>
           </h2>
-          <p className="max-w-[440px] text-[15px] leading-[27px] text-stone lg:mt-11 xl:mt-[42px] xl:text-[16px]">
+          <p className="max-w-[440px] font-body text-[15px] font-light leading-[27px] text-stone lg:mt-11 xl:mt-[42px] xl:text-[16px]">
             Our international portfolio reflects our commitment{" "}
             <br className="hidden xl:inline" />
             to architectural and commercial clarity across residential{" "}
@@ -70,12 +70,12 @@ export default function Portfolio() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col items-center bg-linear-to-b from-umber-light to-umber-dark px-4 pb-7 pt-[32px] text-center text-white xl:h-[168px] xl:flex-none">
-                  <h3 className="text-[16px] leading-tight">{project.name}</h3>
-                  <p className="mt-[9px] text-[9px] uppercase tracking-[0.3em] text-gold-pale">
+                  <h3 className="font-body text-[18px] font-light leading-tight">{project.name}</h3>
+                  <p className="mt-[7px] font-body text-[9px] uppercase tracking-[0.3em] text-gold-pale">
                     {project.location}
                   </p>
-                  <span aria-hidden="true" className="mt-[21px] block h-px w-[30px] bg-gold/60" />
-                  <div className="-mt-[2px] space-y-px text-[12px] leading-[22px] text-white/85">
+                  <span aria-hidden="true" className="mt-[23px] block h-px w-[30px] bg-gold/60" />
+                  <div className="-mt-[2px] space-y-px font-body text-[13px] leading-[22px] text-white/85">
                     {project.details.map((line) => (
                       <p key={line.join()}>
                         {line.map((part, i) => (

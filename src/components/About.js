@@ -28,7 +28,7 @@ export default function About() {
             </span>
           </h2>
 
-          <div className="mt-10 space-y-5 text-[16px] leading-[27px] text-stone xl:mt-[135px]">
+          <div className="mt-10 max-w-[465px] space-y-5 font-body text-[16px] font-light leading-[27px] text-stone xl:mt-[135px]">
             <p>
               Hausen is a Dubai-based boutique developer creating spaces of quiet distinction and
               enduring purpose. We view a home not as a commodity, but as an intuitive sanctuary,

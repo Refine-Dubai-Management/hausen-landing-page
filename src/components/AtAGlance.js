@@ -22,16 +22,16 @@ export default function AtAGlance() {
             </span>
           </h2>
 
-          <dl className="mt-10 flex flex-col gap-[33px] xl:mt-[74px]">
+          <dl className="mt-10 flex flex-col gap-[36px] xl:mt-[74px]">
             {STATS.map((stat) => (
               <div
                 key={stat.value}
-                className="relative flex flex-col-reverse justify-end pl-[25px] before:absolute before:left-0 before:top-[-2px] before:h-[96px] before:w-px before:bg-gold"
+                className="relative flex flex-col-reverse justify-end pl-[25px] before:absolute before:left-0 before:top-0 before:h-[96px] before:w-px before:bg-gold"
               >
-                <dt className="mt-[7px] max-w-[215px] text-[15px] leading-[23px] text-stone">
+                <dt className="mt-[9px] max-w-[215px] font-body text-[14px] font-light leading-[23px] text-stone">
                   {stat.label}
                 </dt>
-                <dd className="text-[78px] font-extralight leading-none tracking-[-0.01em] text-ink">
+                <dd className="font-body text-[73px] font-extralight leading-none text-ink">
                   {stat.value}
                 </dd>
               </div>
@@ -51,7 +51,7 @@ export default function AtAGlance() {
               className="object-cover"
             />
           </div>
-          <p className="mt-10 max-w-[440px] text-[17px] leading-[27px] text-stone xl:mt-[70px]">
+          <p className="mt-10 max-w-[460px] font-body text-[16.5px] font-light leading-[27px] text-stone xl:mt-[70px]">
             Through the companies and partners behind us, we draw on extensive residential and
             commercial property experience, including complex international joint ventures.
           </p>

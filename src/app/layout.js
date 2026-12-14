@@ -1,8 +1,9 @@
 import localFont from "next/font/local";
+import { Inter } from "next/font/google";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
-// Main typeface for the whole site (navigation, body copy, buttons).
+// Main typeface: navigation, labels, buttons and the hero (matches Figma).
 const mangabird = localFont({
   src: [
     { path: "../fonts/mangabirdsans-thin.woff2", weight: "200", style: "normal" },
@@ -12,6 +13,14 @@ const mangabird = localFont({
   variable: "--font-mangabird",
   display: "swap",
   preload: true,
+});
+
+// Body copy, figures and card text (`font-body`), as used in the Figma file.
+// Open Font License; downloaded at build time and served from this site.
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter-face",
+  display: "swap",
 });
 
 // Script face for the "Boutique Living" style headings (`font-script`).
@@ -60,7 +69,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${mangabird.variable} ${andasia.variable} ${perfecto.variable} h-full antialiased`}
+      className={`${mangabird.variable} ${inter.variable} ${andasia.variable} ${perfecto.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
