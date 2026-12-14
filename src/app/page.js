@@ -29,11 +29,17 @@ export default function Home() {
           <Portfolio />
           <Approach />
           <VisionMission />
-          <Experience />
-          <Principles />
-          <Haus99 />
-          <Destination />
-          <Contact />
+          {/* Experience onwards slides up over Vision and Mission, as About does over the hero. */}
+          <div data-cover-vm className="relative z-10 bg-ivory shadow-[0_-30px_60px_rgba(0,0,0,0.35)]">
+            <Experience />
+            <Principles />
+            <Haus99 />
+            {/* The Destination slides up over Haus 99; Contact appears from behind it. */}
+            <div data-cover-dest className="relative z-10 bg-ivory shadow-[0_-30px_60px_rgba(0,0,0,0.35)]">
+              <Destination />
+              <Contact />
+            </div>
+          </div>
         </div>
       </main>
       <Footer />

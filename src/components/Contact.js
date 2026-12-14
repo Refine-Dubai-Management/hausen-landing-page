@@ -11,10 +11,12 @@ export default function Contact() {
       aria-labelledby="contact-heading"
       className="relative overflow-hidden bg-forest text-white"
     >
-      <Image src="/images/banner.jpg" alt="" fill sizes="100vw" className="object-cover" />
+      <div data-contact-bg className="absolute inset-0">
+        <Image src="/images/banner.jpg" alt="" fill sizes="100vw" className="object-cover" />
+      </div>
       <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-black/0 to-black/40" />
 
-      <div className="relative mx-auto grid max-w-[1200px] gap-16 px-6 py-24 md:px-12 lg:grid-cols-[1fr_minmax(0,560px)] lg:gap-12 xl:grid-cols-[1fr_620px] xl:gap-0 xl:pl-0 xl:pr-[20px] xl:pb-[160px] xl:pt-[160px]">
+      <div data-contact-inner className="relative mx-auto grid max-w-[1200px] gap-16 px-6 py-24 md:px-12 lg:grid-cols-[1fr_minmax(0,560px)] lg:gap-12 xl:grid-cols-[1fr_620px] xl:gap-0 xl:pl-0 xl:pr-[20px] xl:pb-[160px] xl:pt-[160px]">
         {/* Left: introduction and contact details */}
         <div className="flex flex-col">
           <h2 id="contact-heading" className="flex flex-col">

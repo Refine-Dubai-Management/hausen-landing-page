@@ -54,7 +54,7 @@ export default function Principles() {
 
         <ol className="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:mt-[335px] xl:grid-cols-5">
           {PRINCIPLES.map((principle, index) => (
-            <li key={principle.title}>
+            <li key={principle.title} data-principle>
               <span
                 aria-hidden="true"
                 className="block border-b border-gold pb-[21px] font-serif text-[37px] leading-none text-gold"

@@ -47,7 +47,9 @@ const PANELS = [
 
 export default function VisionMission() {
   return (
-    <section data-vm aria-label="Our vision and mission" className="grid lg:grid-cols-2">
+    <section data-vm aria-label="Our vision and mission" className="relative grid lg:grid-cols-2">
+      {/* Darkens as the Experience section slides over it. */}
+      <div data-vm-shade aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-black opacity-0" />
       {PANELS.map((p) => (
         <div key={p.id} id={p.id} className={p.panel}>
           {/* Content box: half of the 1440px Figma frame, kept against the centre line on wide screens. */}

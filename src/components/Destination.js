@@ -9,10 +9,10 @@ const HIGHLIGHTS = [
 
 export default function Destination() {
   return (
-    <section id="destination" aria-labelledby="destination-heading" className="bg-ivory text-ink">
+    <section id="destination" aria-labelledby="destination-heading" className="relative z-10 overflow-hidden bg-ivory text-ink shadow-[0_30px_60px_rgba(0,0,0,0.35)]">
       <div className="mx-auto grid max-w-[1440px] gap-14 px-6 py-20 md:px-12 lg:grid-cols-[1fr_minmax(0,440px)] lg:gap-12 lg:px-20 xl:grid-cols-[minmax(0,580px)_minmax(0,540px)] xl:justify-between xl:pb-[160px] xl:pl-[120px] xl:pr-[100px] xl:pt-[120px]">
         {/* Left: heading, copy and highlights */}
-        <div>
+        <div data-dest-text>
           <p className="eyebrow text-gold-deep xl:mt-[6px]">
             The destination
             <span aria-hidden="true" className="ml-[11px] mr-[10px]">·</span>
@@ -58,13 +58,14 @@ export default function Destination() {
         </div>
 
         {/* Right: image */}
-        <div className="relative aspect-[540/576] w-full self-start">
+        <div className="relative aspect-[540/576] w-full self-start overflow-hidden">
           <Image
             src={archImage}
             alt="Dubai skyline at sunset framed by a sculptural arch on a waterfront promenade"
             fill
             sizes="(min-width: 1280px) 540px, (min-width: 1024px) 40vw, 100vw"
             placeholder="blur"
+            data-dest-image
             className="object-cover"
           />
         </div>

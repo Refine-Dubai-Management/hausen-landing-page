@@ -19,10 +19,10 @@ export default function Haus99() {
     <section
       id="haus-99"
       aria-labelledby="haus-99-heading"
-      className="grid bg-forest text-white lg:grid-cols-[calc(50%-20px)_1fr]"
+      className="relative grid overflow-hidden bg-forest text-white lg:grid-cols-[calc(50%-20px)_1fr]"
     >
       {/* Left: building render */}
-      <div className="relative aspect-[700/1011] max-h-[80vh] w-full lg:aspect-auto lg:max-h-none">
+      <div data-haus-image className="relative aspect-[700/1011] max-h-[80vh] w-full lg:aspect-auto lg:max-h-none">
         <Image
           src={haus99Image}
           alt="Haus 99, a six-storey residential building with curved glass balconies, at dusk"
@@ -34,7 +34,7 @@ export default function Haus99() {
       </div>
 
       {/* Right: copy, unit types, key figures and calls to action */}
-      <div className="relative overflow-hidden">
+      <div data-haus-text className="relative overflow-hidden">
         <Image src="/images/banner.jpg" alt="" fill sizes="52vw" className="object-cover" />
         {/* Darkens the texture towards the right edge, as in the design. */}
         <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-black/15 to-black/30" />
@@ -110,6 +110,8 @@ export default function Haus99() {
           </div>
         </div>
       </div>
+      {/* Darkens as the Destination slides over (see HeroIntro). */}
+      <div aria-hidden="true" data-haus-shade className="pointer-events-none absolute inset-0 z-10 bg-black opacity-0" />
     </section>
   );
 }

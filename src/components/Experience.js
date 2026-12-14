@@ -24,7 +24,7 @@ export default function Experience() {
       <div className="relative mx-auto grid max-w-[1200px] gap-16 px-6 py-24 md:px-12 lg:grid-cols-2 xl:grid-cols-[1fr_520px] xl:gap-0 xl:px-0 xl:pb-[162px] xl:pt-[70px]">
         {/* Left: heading, copy and sectors */}
         <div className="xl:pt-[63px]">
-          <h2 className="flex flex-col">
+          <h2 data-exp-fade className="flex flex-col">
             <span className="eyebrow text-gold-pale">
               Rooted in
             </span>{" "}
@@ -33,7 +33,7 @@ export default function Experience() {
             </span>
           </h2>
 
-          <div className="mt-8 max-w-[580px] space-y-5 font-body text-[16px] font-[350] leading-[27px] xl:mt-[35px]">
+          <div data-exp-fade className="mt-8 max-w-[580px] space-y-5 font-body text-[16px] font-[350] leading-[27px] xl:mt-[35px]">
             <p>
               Established in 2015, our network comprises seven private companies{" "}
               <br className="hidden xl:inline" />
@@ -50,7 +50,7 @@ export default function Experience() {
             </p>
           </div>
 
-          <ul className="mt-12 grid max-w-[559px] grid-cols-1 gap-x-6 sm:grid-cols-2 xl:mt-[82px]">
+          <ul data-exp-list className="mt-12 grid max-w-[559px] grid-cols-1 gap-x-6 sm:grid-cols-2 xl:mt-[82px]">
             {SECTORS.map((sector) => (
               <li
                 key={sector}
@@ -65,11 +65,12 @@ export default function Experience() {
 
         {/* Right: label and image */}
         <div className="flex flex-col items-center">
-          <p className="eyebrow text-gold-pale/90">
+          <p data-exp-fade className="eyebrow text-gold-pale/90">
             Our foundation
           </p>
-          <div className="relative mt-8 aspect-[520/541] w-full overflow-hidden xl:mt-[65px]">
+          <div data-exp-curtain className="relative mt-8 aspect-[520/541] w-full overflow-hidden xl:mt-[65px]">
             <Image
+              data-exp-image
               src={foundationImage}
               alt="Afternoon sunlight casting long shadows between tall timber columns"
               fill
