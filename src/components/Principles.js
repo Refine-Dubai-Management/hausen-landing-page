@@ -44,10 +44,10 @@ export default function Principles() {
 
       <div className="relative mx-auto max-w-[1200px] px-6 py-24 md:px-12 xl:min-h-[900px] xl:px-0 xl:pb-[130px] xl:pt-[117px]">
         <h2 id="principles-heading" className="flex flex-col">
-          <span className="font-body text-[10px] font-normal uppercase leading-none tracking-[0.23em] text-gold-pale">
+          <span className="eyebrow text-gold-pale">
             Our development
           </span>{" "}
-          <span className="mt-2 whitespace-nowrap font-script text-[56px] font-normal leading-[1.2] sm:text-[66px] lg:mt-[20px] lg:text-[60px]">
+          <span className="script-heading">
             Principles
           </span>
         </h2>

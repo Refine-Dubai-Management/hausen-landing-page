@@ -43,6 +43,27 @@
   }
 }
 
+/* Eyebrow: the small gold label above every section heading. Colour is set per section
+   (gold deep on light backgrounds, gold pale on dark) so it always passes contrast. */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* Script section heading: 60px on the 1440px Figma frame, scaling down on smaller screens
+   (54px at 1280, 43px at 1024, 40px on tablets and phones), always 20px below the eyebrow. */
+@utility script-heading {
+  margin-top: 20px;
+  font-family: var(--font-script);
+  font-size: clamp(40px, 4.2vw, 60px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;

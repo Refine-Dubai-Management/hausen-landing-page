@@ -40,7 +40,7 @@ export default function Haus99() {
         <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-black/15 to-black/30" />
 
         <div className="relative px-6 py-20 md:px-12 lg:px-[64px] xl:min-h-[1011px] xl:pb-[160px] xl:pl-[110px] xl:pr-[110px] xl:pt-[122px]">
-          <p className="font-body text-[10px] uppercase leading-[1.8] tracking-[0.235em] xl:leading-none text-gold-pale">
+          <p className="eyebrow text-gold-pale">
             Introducing
             <span aria-hidden="true" className="ml-[11px] mr-[10px]">·</span>
             <span className="sr-only">, </span>

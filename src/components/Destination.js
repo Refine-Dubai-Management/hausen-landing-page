@@ -13,7 +13,7 @@ export default function Destination() {
       <div className="mx-auto grid max-w-[1440px] gap-14 px-6 py-20 md:px-12 lg:grid-cols-[1fr_minmax(0,440px)] lg:gap-12 lg:px-20 xl:grid-cols-[minmax(0,580px)_minmax(0,540px)] xl:justify-between xl:pb-[160px] xl:pl-[120px] xl:pr-[100px] xl:pt-[120px]">
         {/* Left: heading, copy and highlights */}
         <div>
-          <p className="font-body text-[10px] uppercase leading-[1.8] tracking-[0.235em] text-gold-deep xl:mt-[6px] xl:leading-none">
+          <p className="eyebrow text-gold-deep xl:mt-[6px]">
             The destination
             <span aria-hidden="true" className="ml-[11px] mr-[10px]">·</span>
             <span className="sr-only">, </span>
@@ -22,7 +22,7 @@ export default function Destination() {
 
           <h2
             id="destination-heading"
-            className="mt-4 font-script text-[27px] font-normal leading-[1.15] text-forest min-[375px]:text-[32px] sm:max-lg:text-[45.5px] lg:mt-[20px] lg:max-xl:text-[38px] xl:max-[1399px]:text-[54px] min-[1400px]:text-[60px] xl:whitespace-nowrap"
+            className="script-heading text-forest xl:whitespace-nowrap"
           >
             A Global Benchmark <br />
             <span className="ml-[0.6em]">for Modern Living</span>

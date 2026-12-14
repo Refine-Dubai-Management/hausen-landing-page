@@ -29,7 +29,7 @@ export default function Hero() {
         />
 
         <h1 className="mt-20 flex flex-col items-center lg:mt-[108px]">
-          <span className="text-[10px] uppercase tracking-[0.3em] text-gold-pale">
+          <span className="eyebrow text-gold-pale">
             The Benchmark In
           </span>
           {" "}

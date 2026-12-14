@@ -25,10 +25,10 @@ export default function Experience() {
         {/* Left: heading, copy and sectors */}
         <div className="xl:pt-[63px]">
           <h2 className="flex flex-col">
-            <span className="text-[10px] uppercase tracking-[0.3em] text-gold-pale">
+            <span className="eyebrow text-gold-pale">
               Rooted in
             </span>{" "}
-            <span className="mt-1 font-script text-[56px] font-normal leading-[1.2] sm:text-[68px] lg:mt-[20px] lg:text-[60px]">
+            <span className="script-heading">
               Experience
             </span>
           </h2>
@@ -65,7 +65,7 @@ export default function Experience() {
 
         {/* Right: label and image */}
         <div className="flex flex-col items-center">
-          <p className="text-[10px] uppercase tracking-[0.28em] text-gold-pale/90">
+          <p className="eyebrow text-gold-pale/90">
             Our foundation
           </p>
           <div className="relative mt-8 aspect-[520/541] w-full overflow-hidden xl:mt-[65px]">

@@ -14,10 +14,10 @@ export default function AtAGlance() {
         {/* Left: heading and key figures */}
         <div>
           <h2 className="flex flex-col">
-            <span className="text-[10px] uppercase tracking-[0.3em] text-gold-deep xl:mt-[2px]">
+            <span className="eyebrow text-gold-deep xl:mt-[2px]">
               At a glance
             </span>{" "}
-            <span className="mt-4 whitespace-nowrap font-script text-[36px] font-normal leading-[1.2] min-[375px]:text-[42px] sm:text-[64px] lg:text-[54px] xl:mt-[20px] xl:text-[60px]">
+            <span className="script-heading">
               Operational Reach
             </span>
           </h2>

@@ -8,7 +8,7 @@ export default function Approach() {
       <div className="bg-[linear-gradient(160deg,#1d4733_0%,#0f2a1d_55%,#0a1b12_100%)] text-white">
         {/* Content box: half of the 1440px Figma frame, kept against the centre line on wide screens. */}
         <div className="flex flex-col items-center px-6 pb-20 pt-14 lg:ml-auto lg:max-w-[720px] lg:pb-[152px] lg:pt-[63px]">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-white/85">Our approach</p>
+          <p className="eyebrow text-white/85">Our approach</p>
           <div className="relative mt-10 aspect-[440/536] w-full max-w-[440px] overflow-hidden lg:mt-[48px]">
             <Image
               src={approachImage}
@@ -34,10 +34,10 @@ export default function Approach() {
       <div className="bg-ivory text-forest">
         <div className="px-6 py-20 md:px-12 lg:max-w-[720px] lg:pb-20 lg:pr-12 lg:pt-[120px] xl:pl-[109px]">
           <h2 className="flex flex-col">
-            <span className="text-[10px] uppercase tracking-[0.3em] text-gold-deep">
+            <span className="eyebrow text-gold-deep">
               Boutique in scale
             </span>{" "}
-            <span className="mt-[10px] whitespace-nowrap font-script text-[30px] font-normal leading-[1.2] min-[375px]:text-[36px] sm:max-lg:text-[56px] lg:mt-[16px] lg:max-xl:text-[44px] xl:mt-[20px] xl:max-[1399px]:text-[54px] min-[1400px]:text-[60px]">
+            <span className="script-heading">
               Exceptional in Detail
             </span>
           </h2>

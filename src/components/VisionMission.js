@@ -66,7 +66,7 @@ export default function VisionMission() {
             </div>
 
             <h2 className="mt-8 flex items-center gap-[14px] xl:mt-[37px]">
-              <span className={`relative -top-[6px] text-[10px] uppercase tracking-[0.3em] ${p.label}`}>Our</span>{" "}
+              <span className={`relative -top-[6px] eyebrow ${p.label}`}>Our</span>{" "}
               <span className={`font-script text-[44px] font-normal leading-[1.2] xl:text-[41px] ${p.script}`}>
                 {p.title}
               </span>

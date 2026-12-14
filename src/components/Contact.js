@@ -18,10 +18,10 @@ export default function Contact() {
         {/* Left: introduction and contact details */}
         <div className="flex flex-col">
           <h2 id="contact-heading" className="flex flex-col">
-            <span className="font-body text-[10px] uppercase leading-[1.8] tracking-[0.24em] text-gold-pale xl:mt-[2px] xl:leading-none">
+            <span className="eyebrow text-gold-pale xl:mt-[2px]">
               Register your interest
             </span>{" "}
-            <span className="mt-4 font-script text-[34px] font-normal leading-[1.15] min-[375px]:text-[38px] sm:text-[46px] lg:mt-[20px] xl:text-[60px]">
+            <span className="script-heading">
               Speak with our <br />
               <span className="ml-[0.5em]">Property Advisors</span>
             </span>

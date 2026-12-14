@@ -19,11 +19,11 @@ export default function About() {
 
         <div className="flex max-w-[460px] flex-col">
           <h2 className="flex flex-col">
-            <span className="text-[10px] uppercase tracking-[0.3em] text-gold-deep">
+            <span className="eyebrow text-gold-deep">
               Homes with a clearer
             </span>
             {" "}
-            <span className="mt-[26px] whitespace-nowrap font-script text-[50px] font-normal leading-[1.2] lg:mt-[20px] lg:text-[60px]">
+            <span className="script-heading">
               Point of View
             </span>
           </h2>

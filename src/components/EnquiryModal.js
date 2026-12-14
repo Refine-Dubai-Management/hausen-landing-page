@@ -146,7 +146,7 @@ export default function EnquiryModal() {
             </svg>
           </button>
 
-          <p className="js-anim font-body text-[10px] uppercase leading-none tracking-[0.24em] text-gold-pale">
+          <p className="js-anim eyebrow text-gold-pale">
             {copy.eyebrow}
           </p>
           <h2
