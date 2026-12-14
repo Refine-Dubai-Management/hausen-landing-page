@@ -51,7 +51,7 @@ function MaybeLink({ href, children, className = "" }) {
 
 export default function Footer() {
   return (
-    <footer className="bg-[#063120] text-white">
+    <footer className="relative z-20 bg-[#063120] text-white">
       <div className="mx-auto max-w-[1200px] px-6 pb-10 pt-16 md:px-12 xl:px-0 xl:pb-[41px] xl:pt-[98px]">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-x-16 xl:gap-x-[98px]">
           <div className="sm:col-span-2 lg:col-span-1">
