@@ -1,5 +1,5 @@
 import localFont from "next/font/local";
-import { Inter } from "next/font/google";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -21,6 +21,16 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter-face",
   display: "swap",
+});
+
+// Old-style serif numerals for the principles list (`font-serif`).
+// Open Font License; not preloaded as it only appears further down the page.
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-cormorant-face",
+  display: "swap",
+  preload: false,
 });
 
 // Script face for the "Boutique Living" style headings (`font-script`).
@@ -69,7 +79,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${mangabird.variable} ${inter.variable} ${andasia.variable} ${perfecto.variable} h-full antialiased`}
+      className={`${mangabird.variable} ${inter.variable} ${cormorant.variable} ${andasia.variable} ${perfecto.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

@@ -22,6 +22,7 @@
   --color-stone-light: #6f6b64;
   --font-sans: var(--font-mangabird), Arial, Helvetica, sans-serif;
   --font-body: var(--font-inter-face), Arial, Helvetica, sans-serif;
+  --font-serif: var(--font-cormorant-face), Georgia, serif;
   --font-script: var(--font-andasia-face), cursive;
   --font-perfecto: var(--font-perfecto-face), cursive;
 }
