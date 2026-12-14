@@ -27,14 +27,14 @@ export default function Header() {
 
   return (
     <header className="absolute inset-x-0 top-0 z-50 bg-transparent">
-      <div className="container-site flex items-center justify-between py-8 lg:py-[34px]">
+      <div className="container-site flex items-center justify-between py-8 lg:py-[32px]">
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-[52px]">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-[11px] uppercase tracking-[0.22em] text-white/90 transition-colors hover:text-gold-light"
+                  className="text-[10.5px] uppercase tracking-[0.22em] text-white transition-colors hover:text-gold-light"
                 >
                   {link.label}
                 </Link>
@@ -62,7 +62,7 @@ export default function Header() {
 
         <Link
           href="#register"
-          className="border border-white/80 px-5 py-3 text-[11px] uppercase tracking-[0.22em] text-white transition-colors hover:border-gold hover:bg-gold sm:px-8 sm:py-[17px]"
+          className="flex items-center justify-center border border-white px-5 py-3 text-[10px] uppercase tracking-[0.22em] text-white transition-colors hover:border-gold hover:bg-gold sm:h-[52px] sm:w-[198px] sm:p-0"
         >
           Register Interest
         </Link>
