@@ -1,0 +1,97 @@
+import Image from "next/image";
+import visionImage from "../../public/images/vision.jpg";
+import missionImage from "../../public/images/mission.jpg";
+
+const PANELS = [
+  {
+    id: "vision",
+    title: "Vision",
+    image: visionImage,
+    alt: "Close-up of clasped hands and a softly blurred linen garment",
+    panel: "bg-sand text-ink",
+    label: "text-gold-deep",
+    script: "text-forest",
+    body: "text-stone",
+    paragraphs: [
+      [
+        "To create homes of lasting architectural integrity,",
+        "where thoughtful design enhances daily life",
+        "and instils an immediate sense of belonging.",
+      ],
+    ],
+  },
+  {
+    id: "mission",
+    title: "Mission",
+    image: missionImage,
+    alt: "Round wooden table with a chess set and curved upholstered chairs in a dark room",
+    panel:
+      "bg-[linear-gradient(130deg,#76401f_0%,#4c2713_50%,#1f0e05_100%)] text-white",
+    label: "text-gold-pale",
+    script: "text-white",
+    body: "text-white/90",
+    paragraphs: [
+      [
+        "To craft boutique residences through intelligent spatial",
+        "planning, tactile material honesty and amenities that",
+        "support modern wellbeing.",
+      ],
+      [
+        "We build long-term relationships through transparent",
+        "communication and personal accountability at every",
+        "stage of the ownership journey.",
+      ],
+    ],
+  },
+];
+
+export default function VisionMission() {
+  return (
+    <section aria-label="Our vision and mission" className="grid lg:grid-cols-2">
+      {PANELS.map((p) => (
+        <div
+          key={p.id}
+          id={p.id}
+          className={`${p.panel} px-6 py-20 md:px-12 lg:pb-[120px] xl:px-[140px] xl:pb-[144px] xl:pt-[139px]`}
+        >
+          <div className="relative aspect-[300/340] w-full max-w-[300px] overflow-hidden">
+            <Image
+              src={p.image}
+              alt={p.alt}
+              fill
+              sizes="300px"
+              placeholder="blur"
+              className="object-cover"
+            />
+          </div>
+
+          <h2 className="mt-8 flex items-center gap-[14px] xl:mt-[37px]">
+            <span className={`relative -top-[6px] text-[10px] uppercase tracking-[0.3em] ${p.label}`}>Our</span>{" "}
+            <span className={`font-script text-[44px] font-normal leading-[1.2] xl:text-[41px] ${p.script}`}>
+              {p.title}
+            </span>
+          </h2>
+
+          <div
+            className={`mt-6 max-w-[420px] space-y-[27px] font-body text-[16px] font-[350] leading-[27px] xl:mt-[25px] ${p.body}`}
+          >
+            {p.paragraphs.map((lines) => (
+              <p key={lines[0]}>
+                {lines.map((line, i) => (
+                  <span key={line}>
+                    {i > 0 && (
+                      <>
+                        <br className="hidden xl:inline" />{" "}
+                      </>
+                    )}
+                    {line}
+                  </span>
+                ))}
+              </p>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  );
+}

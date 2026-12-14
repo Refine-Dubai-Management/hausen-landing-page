@@ -4,6 +4,7 @@ import About from "@/components/About";
 import AtAGlance from "@/components/AtAGlance";
 import Portfolio from "@/components/Portfolio";
 import Approach from "@/components/Approach";
+import VisionMission from "@/components/VisionMission";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
         <AtAGlance />
         <Portfolio />
         <Approach />
+        <VisionMission />
       </main>
     </>
   );
