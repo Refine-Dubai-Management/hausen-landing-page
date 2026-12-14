@@ -26,12 +26,18 @@ export default function AtAGlance() {
             {STATS.map((stat) => (
               <div
                 key={stat.value}
-                className="relative flex flex-col-reverse justify-end pl-[25px] before:absolute before:left-0 before:top-0 before:h-[96px] before:w-px before:bg-gold"
+                data-stat
+                className="relative flex flex-col-reverse justify-end pl-[25px]"
               >
-                <dt className="mt-[9px] max-w-[215px] font-body text-[14px] font-light leading-[23px] text-stone">
+                <span
+                  aria-hidden="true"
+                  data-stat-line
+                  className="absolute left-0 top-0 h-[96px] w-px origin-top bg-gold"
+                />
+                <dt data-stat-text className="mt-[9px] max-w-[215px] font-body text-[14px] font-light leading-[23px] text-stone">
                   {stat.label}
                 </dt>
-                <dd data-countup className="font-body text-[73px] font-extralight leading-none tabular-nums text-ink">
+                <dd data-countup data-stat-text className="font-body text-[73px] font-extralight leading-none tabular-nums text-ink">
                   {stat.value}
                 </dd>
               </div>

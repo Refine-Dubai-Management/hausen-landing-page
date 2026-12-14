@@ -113,42 +113,57 @@ export default function HeroIntro() {
         { y: 0, ease: "none", scrollTrigger: { ...range, end: "top 20%" } },
       );
 
-      // At a Glance: each figure counts up from zero when it comes into view. Leading
-      // zeros keep the width steady ("07" runs 00, 01 … 07; "2015" runs 0000 … 2015).
-      gsap.utils.toArray("[data-countup]").forEach((el) => {
+      // At a Glance: as each figure comes into view its gold line draws down, the figure
+      // and label rise in, and the number counts up from zero. Leading zeros keep the width
+      // steady ("07" runs 00, 01 … 07; "2015" runs 0000 … 2015).
+      gsap.utils.toArray("[data-stat]").forEach((stat) => {
+        const el = stat.querySelector("[data-countup]");
         const final = el.textContent.trim();
         const target = Number.parseInt(final, 10);
-        if (!Number.isFinite(target)) return;
         const counter = { value: 0 };
         const show = () => {
           el.textContent = String(Math.round(counter.value)).padStart(final.length, "0");
         };
-        show();
-        gsap.to(counter, {
-          value: target,
-          duration: target > 100 ? 2.4 : 1.6,
-          ease: "power2.out",
-          onUpdate: show,
-          onComplete: () => (el.textContent = final),
-          scrollTrigger: { trigger: el, start: "top 85%", once: true },
-        });
+        if (Number.isFinite(target)) show();
         cleanupCounts.push(() => (el.textContent = final));
+
+        const tl = gsap.timeline({ scrollTrigger: { trigger: stat, start: "top 92%", once: true } });
+        tl.fromTo(stat.querySelector("[data-stat-line]"), { scaleY: 0 }, { scaleY: 1, duration: 0.9, ease: "power3.inOut" }, 0)
+          .fromTo(
+            stat.querySelectorAll("[data-stat-text]"),
+            { autoAlpha: 0, y: 36 },
+            { autoAlpha: 1, y: 0, duration: 1, stagger: 0.12, ease: "power3.out" },
+            0.1,
+          );
+        if (Number.isFinite(target)) {
+          tl.to(
+            counter,
+            {
+              value: target,
+              duration: target > 100 ? 2 : 1.4,
+              ease: "power2.out",
+              onUpdate: show,
+              onComplete: () => (el.textContent = final),
+            },
+            0.15,
+          );
+        }
       });
 
       // Global Footprint: the project cards rise in one after another, each photo settling
       // from a zoom. Batched, so cards that enter together (a row on desktop) stagger, and
       // stacked cards on phones each play as they arrive.
       const cards = gsap.utils.toArray("[data-portfolio-card]");
-      gsap.set(cards, { autoAlpha: 0, y: 70 });
+      gsap.set(cards, { autoAlpha: 0, y: 90 });
       gsap.set("[data-portfolio-image]", { scale: 1.2 });
       ScrollTrigger.batch(cards, {
-        start: "top 88%",
+        start: "top 85%",
         once: true,
         onEnter: (batch) => {
-          gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.15, ease: "power3.out" });
+          gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.28, ease: "power3.out" });
           gsap.to(
             batch.map((card) => card.querySelector("[data-portfolio-image]")),
-            { scale: 1, duration: 1.6, stagger: 0.15, ease: "power2.out" },
+            { scale: 1, duration: 1.7, stagger: 0.28, ease: "power2.out" },
           );
         },
       });
