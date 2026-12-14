@@ -1,42 +1,66 @@
 import localFont from "next/font/local";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 // Main typeface for the whole site (navigation, body copy, buttons).
 const mangabird = localFont({
   src: [
-    { path: "../../public/fonts/mangabirdsans-thin.otf", weight: "200", style: "normal" },
-    { path: "../../public/fonts/mangabirdsans-regular.otf", weight: "400", style: "normal" },
-    { path: "../../public/fonts/mangabirdsans-bold.otf", weight: "700", style: "normal" },
+    { path: "../fonts/mangabirdsans-thin.woff2", weight: "200", style: "normal" },
+    { path: "../fonts/mangabirdsans-regular.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/mangabirdsans-bold.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-mangabird",
   display: "swap",
-});
-
-// Secondary script face, available as the `font-perfecto` utility.
-const perfecto = localFont({
-  src: "../../public/fonts/PerfectoCalligraphy.ttf",
-  variable: "--font-perfecto-face",
-  display: "swap",
+  preload: true,
 });
 
 // Script face for the "Boutique Living" style headings (`font-script`).
 const andasia = localFont({
-  src: "../../public/fonts/Andasia.ttf",
+  src: "../fonts/Andasia.woff2",
   variable: "--font-andasia-face",
   display: "swap",
+  preload: true,
+});
+
+// Secondary script face, available as the `font-perfecto` utility.
+// Not preloaded: the browser only downloads it once something uses it.
+const perfecto = localFont({
+  src: "../fonts/PerfectoCalligraphy.woff2",
+  variable: "--font-perfecto-face",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata = {
-  title: "Hausen Developments | The Benchmark in Boutique Living",
-  description:
-    "Design-led homes built with integrity, discipline and a promise to deliver more than expected.",
+  metadataBase: new URL(SITE.url),
+  title: SITE.title,
+  description: SITE.description,
+  applicationName: SITE.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: SITE.name,
+    title: SITE.title,
+    description: SITE.description,
+    locale: "en_GB",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.title,
+    description: SITE.description,
+  },
+};
+
+export const viewport = {
+  themeColor: "#0b2017",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${mangabird.variable} ${perfecto.variable} ${andasia.variable} h-full antialiased`}
+      className={`${mangabird.variable} ${andasia.variable} ${perfecto.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
