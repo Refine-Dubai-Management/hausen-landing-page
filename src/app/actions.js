@@ -70,7 +70,7 @@ async function forward(lead) {
       status: "error",
       code: "not_connected",
       message:
-        "Online enquiries are not connected yet. Please email info@hausen.ae or call +971 4 564 6387.",
+        "Online enquiries are not connected yet. Please email sales@refinedubai.com or call +971 4 564 6387.",
     };
   }
 
@@ -86,7 +86,7 @@ async function forward(lead) {
     return {
       status: "error",
       code: "failed",
-      message: "Sorry, we could not send your enquiry. Please try again or email info@hausen.ae.",
+      message: "Sorry, we could not send your enquiry. Please try again or email sales@refinedubai.com.",
     };
   }
 

@@ -1,26 +1,27 @@
 import Image from "next/image";
+import Link from "next/link";
 import { cacheLife } from "next/cache";
 import logo from "../../public/images/hausen-logo.png";
 
 const EXPLORE = [
-  { label: "About", href: "#about" },
-  { label: "Our Approach", href: "#approach" },
-  { label: "Portfolio", href: "#portfolio" },
-  { label: "Haus 99", href: "#haus-99" },
-  { label: "Destination", href: "#destination" },
+  { label: "About", href: "/#about" },
+  { label: "Our Approach", href: "/#approach" },
+  { label: "Portfolio", href: "/#portfolio" },
+  { label: "Haus 99", href: "/#haus-99" },
+  { label: "Destination", href: "/#destination" },
 ];
 
-// Add each profile URL when the accounts are ready; until then the name shows as plain text.
 const SOCIAL = [
-  { label: "Instagram", href: "" },
-  { label: "LinkedIn", href: "" },
-  { label: "YouTube", href: "" },
+  { label: "Instagram", href: "https://www.instagram.com/hausendevelopments" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/hausen-developments/" },
+  { label: "YouTube", href: "https://www.youtube.com/@HausenDevelopments" },
 ];
 
-// Add the page paths when these pages exist; until then they show as plain text.
+// Placeholder pages until Legal supplies the final text (see src/app/(legal)).
 const LEGAL = [
-  { label: "Terms and Conditions", href: "" },
-  { label: "Privacy Policy", href: "" },
+  { label: "Terms and Conditions", href: "/terms-and-conditions" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Cookie Policy", href: "/cookie-policy" },
 ];
 
 const HEADING = "font-body text-[10px] uppercase leading-none tracking-[0.235em] text-gold-pale";
@@ -38,11 +39,19 @@ async function CurrentYear() {
 function MaybeLink({ href, children, className = "" }) {
   if (!href) return <span className={className}>{children}</span>;
   const external = href.startsWith("http");
+  if (!external) {
+    return (
+      <Link href={href} className={`${LINK} ${className}`}>
+        {children}
+      </Link>
+    );
+  }
   return (
     <a
       href={href}
       className={`${LINK} ${className}`}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      target="_blank"
+      rel="noopener noreferrer"
     >
       {children}
     </a>
@@ -55,12 +64,23 @@ export default function Footer() {
       <div className="mx-auto max-w-[1200px] px-6 pb-10 pt-16 md:px-12 xl:px-0 xl:pb-[41px] xl:pt-[98px]">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-x-16 xl:gap-x-[98px]">
           <div className="sm:col-span-2 lg:col-span-1">
-            <a href="#" aria-label="Hausen Developments, back to top" className="inline-block">
+            <Link href="/" aria-label="Hausen Developments, home" className="inline-block">
               <Image src={logo} alt="" sizes="150px" className="h-auto w-[150px]" />
-            </a>
+            </Link>
             <p className="mt-[19px] font-body text-[14px] font-light leading-[20px]">
               The benchmark in boutique living.
             </p>
+            {/* Permit QR code: left empty until the code is issued. */}
+            <div className="mt-8 flex items-center gap-4">
+              <div
+                role="img"
+                aria-label="Permit QR code, to follow"
+                className="size-[88px] shrink-0 border border-dashed border-gold-pale/60"
+              />
+              <p className="font-body text-[10px] uppercase leading-[16px] tracking-[0.235em] text-gold-pale">
+                Permit QR code
+              </p>
+            </div>
           </div>
 
           <nav aria-label="Footer" className="xl:-mr-[2.5px] xl:pt-px">
@@ -68,9 +88,9 @@ export default function Footer() {
             <ul className={LIST}>
               {EXPLORE.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className={LINK}>
+                  <Link href={item.href} className={LINK}>
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -87,8 +107,8 @@ export default function Footer() {
                 </a>
               </p>
               <p>
-                <a href="mailto:info@hausen.ae" className={LINK}>
-                  info@hausen.ae
+                <a href="mailto:sales@refinedubai.com" className={LINK}>
+                  sales@refinedubai.com
                 </a>
               </p>
             </address>

@@ -194,10 +194,10 @@ export default function HeroIntro() {
         gsap.utils.toArray("[data-vm-image]").forEach((img) => {
           gsap.fromTo(
             img,
-            { yPercent: -8, scale: 1.18 },
+            { yPercent: -4, scale: 1.08 },
             {
-              yPercent: 8,
-              scale: 1.18,
+              yPercent: 4,
+              scale: 1.08,
               ease: "none",
               scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true },
             },

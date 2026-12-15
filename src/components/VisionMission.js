@@ -63,6 +63,7 @@ export default function VisionMission() {
                 alt={p.alt}
                 fill
                 sizes="(min-width: 1024px) 300px, 100vw"
+                quality={90}
                 placeholder="blur"
                 data-vm-image
                 className="object-cover"

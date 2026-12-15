@@ -58,10 +58,10 @@ export default function Contact() {
             <div>
               <p className={SMALL_LABEL}>Email</p>
               <a
-                href="mailto:info@hausen.ae"
+                href="mailto:sales@refinedubai.com"
                 className="mt-[7px] inline-block font-body text-[18px] font-light leading-[30px] transition-colors hover:text-gold-light sm:text-[20px] sm:leading-[32.5px] lg:text-[18px] lg:leading-[30px] xl:text-[20px] xl:leading-[32.5px]"
               >
-                info@hausen.ae
+                sales@refinedubai.com
               </a>
             </div>
           </address>

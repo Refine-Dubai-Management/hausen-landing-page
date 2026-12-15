@@ -174,7 +174,16 @@ export default function EnquiryForm({ idPrefix, intent = "register" }) {
             className="cursor-pointer text-[13.75px] font-light leading-[23px] text-white"
           >
             I agree to be contacted by Hausen about my enquiry. My data will be handled in line with
-            the Privacy Policy and UAE data protection law.
+            the{" "}
+            <a
+              href="/privacy-policy"
+              target="_blank"
+              rel="noopener"
+              className="underline underline-offset-2 hover:text-gold-light"
+            >
+              Privacy Policy
+            </a>{" "}
+            and UAE data protection law.
           </label>
         </div>
         {errors.consent && (

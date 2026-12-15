@@ -253,8 +253,8 @@ export default function Header() {
             <a href="tel:+97145646387" className="transition-colors hover:text-gold-light">
               +971 4 564 6387
             </a>
-            <a href="mailto:info@hausen.ae" className="transition-colors hover:text-gold-light">
-              info@hausen.ae
+            <a href="mailto:sales@refinedubai.com" className="transition-colors hover:text-gold-light">
+              sales@refinedubai.com
             </a>
           </p>
         </div>

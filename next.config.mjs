@@ -30,6 +30,10 @@ const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  images: {
+    // 90 is used for the small Vision and Mission photos, whose sources are only 600px wide.
+    qualities: [75, 90],
+  },
   turbopack: {
     rules: {
       "*.css": {
