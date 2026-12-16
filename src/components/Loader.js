@@ -59,8 +59,17 @@ export default function Loader() {
 
       // 2. Out: once the page has loaded and the minimum time has passed.
       const leave = () => {
-        window.scrollTo(0, 0);
         html.classList.remove("is-loading");
+        // Open on the section the address asks for (e.g. /#contact), otherwise the hero.
+        let target = null;
+        try {
+          const id = decodeURIComponent(window.location.hash.slice(1));
+          if (id) target = document.getElementById(id);
+        } catch {
+          // A malformed hash: fall back to the top.
+        }
+        if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
+        else window.scrollTo({ top: 0, behavior: "instant" });
         markLoaderLeaving();
         if (reduce) {
           gsap.to(root, {

@@ -30,11 +30,10 @@ export default function LegalPage({ title, sections }) {
   );
 }
 
-// Placeholder pages stay out of search results until the real text is in.
+// Inherits the site-wide noindex rules from the root layout.
 export function legalMetadata(title, path) {
   return {
     title: `${title} | Hausen Developments`,
     alternates: { canonical: path },
-    robots: { index: false, follow: true },
   };
 }

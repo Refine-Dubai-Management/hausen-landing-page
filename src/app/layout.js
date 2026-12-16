@@ -66,6 +66,15 @@ export const metadata = {
   description: SITE.description,
   applicationName: SITE.name,
   alternates: { canonical: "/" },
+  // Private site: not to be listed by search engines or used by AI tools.
+  robots: {
+    index: false,
+    follow: false,
+    noarchive: true,
+    nosnippet: true,
+    noimageindex: true,
+    googleBot: { index: false, follow: false, noimageindex: true, "max-snippet": 0, "max-image-preview": "none" },
+  },
   openGraph: {
     type: "website",
     url: "/",
