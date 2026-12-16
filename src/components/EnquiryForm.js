@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { submitEnquiry } from "@/app/actions";
 import { countryForPhone } from "@/lib/dial-codes";
 
@@ -134,7 +134,19 @@ export default function EnquiryForm({ idPrefix, intent = "register" }) {
   }
 
   return (
-    <form action={formAction} noValidate className="font-body">
+    <form
+      action={formAction}
+      // Sending through a transition, rather than the form action alone, stops React from
+      // clearing the form afterwards, so a visitor keeps their answers when one needs fixing.
+      // The action stays on the form so it still submits before the page's script has loaded.
+      onSubmit={(event) => {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        startTransition(() => formAction(formData));
+      }}
+      noValidate
+      className="font-body"
+    >
       <input type="hidden" name="intent" value={intent} />
       {/* Honeypot for spam bots: hidden from people and assistive technology. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
