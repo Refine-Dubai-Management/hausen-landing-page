@@ -70,17 +70,6 @@ export default function Footer() {
             <p className="mt-[19px] font-body text-[14px] font-light leading-[20px]">
               The benchmark in boutique living.
             </p>
-            {/* Permit QR code: left empty until the code is issued. */}
-            <div className="mt-8 flex items-center gap-4">
-              <div
-                role="img"
-                aria-label="Permit QR code, to follow"
-                className="size-[88px] shrink-0 border border-dashed border-gold-pale/60"
-              />
-              <p className="font-body text-[10px] uppercase leading-[16px] tracking-[0.235em] text-gold-pale">
-                Permit QR code
-              </p>
-            </div>
           </div>
 
           <nav aria-label="Footer" className="xl:-mr-[2.5px] xl:pt-px">
