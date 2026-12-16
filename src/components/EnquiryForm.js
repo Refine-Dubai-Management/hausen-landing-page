@@ -6,7 +6,7 @@ import { countryForPhone } from "@/lib/dial-codes";
 
 const LABEL = "block font-body text-[10px] font-medium uppercase leading-none tracking-[0.18em] text-gold-pale";
 const INPUT =
-  "mt-[17px] block h-[37px] w-full rounded-none border-0 border-b border-white bg-transparent p-0 pb-[16px] font-body text-[16px] font-light leading-[20px] text-white placeholder:text-white/85 focus:border-gold-light focus:outline-none focus-visible:outline-none aria-[invalid=true]:border-[#f2a08f]";
+  "mt-[17px] block h-[37px] w-full rounded-none border-0 border-b border-white bg-transparent p-0 pb-[16px] font-body text-[16px] font-light leading-[20px] text-white placeholder:text-white/60 focus:border-gold-light focus:outline-none focus-visible:outline-none aria-[invalid=true]:border-[#f2a08f]";
 const ERROR = "mt-2 block font-body text-[12px] leading-[16px] text-[#f2a08f]";
 
 function Field({ id, name, label, error, className = "", ...inputProps }) {
