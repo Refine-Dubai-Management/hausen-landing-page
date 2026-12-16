@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { submitEnquiry } from "@/app/actions";
+import { countryForPhone } from "@/lib/dial-codes";
 
 const LABEL = "block font-body text-[10px] font-medium uppercase leading-none tracking-[0.18em] text-gold-pale";
 const INPUT =
@@ -23,6 +24,84 @@ function Field({ id, name, label, error, className = "", ...inputProps }) {
         aria-describedby={error ? errorId : undefined}
         {...inputProps}
       />
+      {error && (
+        <span id={errorId} className={ERROR}>
+          {error}
+        </span>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Phone field with the flag of the country whose dialling code has been typed.
+ * Empty, it shows the UAE flag faintly to match the +971 placeholder; a number without an
+ * international prefix shows a globe, as its country cannot be told.
+ */
+function PhoneField({ id, error }) {
+  const inputRef = useRef(null);
+  const [value, setValue] = useState("");
+  const country = countryForPhone(value);
+  const errorId = `${id}-error`;
+
+  // The form is cleared after it is sent; clear the flag with it.
+  useEffect(() => {
+    const form = inputRef.current?.form;
+    if (!form) return;
+    const clear = () => setValue("");
+    form.addEventListener("reset", clear);
+    return () => form.removeEventListener("reset", clear);
+  }, []);
+
+  const flag = country?.iso ?? (value.trim() ? null : "AE");
+  return (
+    <div className="js-field">
+      <label htmlFor={id} className={LABEL}>
+        Phone
+      </label>
+      <div className="relative">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-[3px] flex h-[14px] w-[21px] items-center justify-center"
+        >
+          {flag ? (
+            // eslint-disable-next-line @next/next/no-img-element -- tiny local SVG, nothing to optimise
+            <img
+              key={flag}
+              src={`/flags/${flag}.svg`}
+              alt=""
+              width={21}
+              height={14}
+              className={`h-[14px] w-[21px] rounded-[2px] object-cover shadow-[0_0_0_1px_rgba(255,255,255,0.25)] motion-safe:animate-[flag-in_0.25s_ease-out] ${country ? "" : "opacity-50"}`}
+            />
+          ) : (
+            <svg viewBox="0 0 16 16" className="size-[15px] text-white/70" fill="none" stroke="currentColor" strokeWidth="1.1">
+              <circle cx="8" cy="8" r="6.5" />
+              <path d="M1.5 8h13M8 1.5c1.8 1.9 2.7 4 2.7 6.5S9.8 12.6 8 14.5M8 1.5C6.2 3.4 5.3 5.5 5.3 8s.9 4.6 2.7 6.5" />
+            </svg>
+          )}
+        </span>
+        <input
+          ref={inputRef}
+          id={id}
+          name="phone"
+          type="tel"
+          placeholder="+971"
+          autoComplete="tel"
+          inputMode="tel"
+          required
+          maxLength={25}
+          onChange={(event) => setValue(event.target.value)}
+          className={`${INPUT} pl-[33px]`}
+          aria-invalid={error ? "true" : undefined}
+          aria-describedby={[country && `${id}-country`, error && errorId].filter(Boolean).join(" ") || undefined}
+        />
+        {country && (
+          <span id={`${id}-country`} className="sr-only">
+            {country.name}
+          </span>
+        )}
+      </div>
       {error && (
         <span id={errorId} className={ERROR}>
           {error}
@@ -116,18 +195,7 @@ export default function EnquiryForm({ idPrefix, intent = "register" }) {
           )}
         </fieldset>
 
-        <Field
-          id={id("phone")}
-          name="phone"
-          label="Phone"
-          type="tel"
-          placeholder="+971"
-          autoComplete="tel"
-          inputMode="tel"
-          required
-          maxLength={25}
-          error={errors.phone}
-        />
+        <PhoneField id={id("phone")} error={errors.phone} />
         <Field
           id={id("email")}
           name="email"
